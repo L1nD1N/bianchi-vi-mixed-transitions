@@ -1,0 +1,5 @@
+# Optional algebra, trajectory diagnostics and vector figure only.
+numpy==2.2.6
+scipy==1.15.3
+sympy==1.14.0
+matplotlib==3.10.9

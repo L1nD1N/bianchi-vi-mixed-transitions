@@ -1,0 +1,121 @@
+\section{Logarithmic variables and volume}\label{volume}
+We write $C,c$ for positive constants, which can change from line to line. Dependence on a fixed compact data set or a fixed positive-measure restriction thereof will be specified. Write $T$ for a large scale. Introduce
+\[
+ \begin{aligned}
+ m&=-\log r,& l&=-\log a,& y&=\operatorname{arsinh}(b/a),& v&=\log\cosh y,\\
+ u&=l-v,& B&=e^{-u},& H&=\tanh y,& E&=1-H^2 .
+ \end{aligned}
+\]
+Thus $B^2=b^2+a^2$. Introduce $s=n\cosh y$ and $Z=(z+x/2)/\sqrt3$. Then
+\begin{align}
+ &a=B\sech y,\quad b=BH,\quad n=s\sech y,\quad x=-2sH,\quad z=\sqrt3 Z+sH,\nonumber\\
+ &Z^2+s^2+B^2+r^2=1,\qquad \rho=(s^2+B^2)E. \label{compact}
+\end{align}
+In particular $m,u,v\ge0$. There is no singular chart change at $b=0$ or $n=0$. Differentiation gives
+\begin{equation}\label{smooth}
+\begin{aligned}
+ y'&=2H-4s,& s'&=2(\rho-E)s+3B^2 H,\\
+ m'&=2\sqrt3 Z-2\rho,& Z'&=2\rho Z+2\sqrt3 r^2-\sqrt3 B^2,\\
+ u'&=3sH-\sqrt3 Z-2\rho+2E,& v'&=2+2x-2E .
+\end{aligned}
+\end{equation}
+All these derivatives are bounded. Three important identities are
+\begin{equation}\label{clock}
+ S(\tau)=\int_0^\tau 2\rho\,\dd t,\qquad
+ (m+2l+3S)'=4+x\in[2,6],\qquad l'=2-z-2\rho.
+\end{equation}
+For $Z^2+s^2>0$ denote the argument of $(Z,s)$ by $\phi$.
+
+\begin{lemma}\label{jac}
+The smooth measure $\mu=a^2\,\dd(z/a)\,\dd(b/a)\,\dd(n/a)\,\dd\log(r/a)$ has flow Jacobian $e^{2S}$. Up to a null set it is
+\[
+ \dd\mu=\sqrt3\,\dd m\,\dd u\,\dd y\,\dd\phi,\qquad
+ m,u>0,\quad e^{-2m}+e^{-2u}<1 .
+\]
+\end{lemma}
+\begin{proof}
+Put $U=z/a$, $V=b/a$, $W=n/a$, $\lambda=r/a$, $k=-2VW$. In coordinates $(U,V,W,\log\lambda)$ the field is
+\[
+ (2U,2V,0,2)+a(-U^2+6\lambda^2-4W^2-3,\ 2kV-4W,\ (-2k-U)W+3V,\ -k-3U).
+\]
+The vector multiplying $a$ has divergence $-3U$. The derivative of $a=(1+(k^2+kU+U^2)/3+V^2+W^2+\lambda^2)^{-1/2}$ in that vector direction is $z$, by substitution. Adding $2a'/a$ to $4-2z$ gives $4\rho$. This proves the Jacobian formula.
+Next $Z/a=(U-VW)/\sqrt3$ and $s/a=W\cosh y$, so the absolute coordinate volume of $(U,V,W)$ is $\sqrt3$ times that of $(Z/a,s/a,y)$. The squared polar radius in the first two new variables is $e^{2l}-\lambda^2-\cosh^2 y$. Polar integration gives the factor $e^{2l}\dd l\,\dd\phi$ at fixed $\lambda,y$, cancelling $a^2$. Finally $\log\lambda=l-m$ and $l=u+v$.
+\end{proof}
+
+Define
+\begin{equation}\label{I}
+ I=\frac{2-z}{6}m+\frac{l}{2}+\frac{1+x}{6}u
+   =\frac{2-z}{6}m+\frac{4+x}{6}u+\frac v2 .
+\end{equation}
+This is bounded below by $l/3$. The purpose of $I$ is to control the inverse Jacobian even on trajectories with long quiet intervals.
+
+\begin{proposition}\label{support}
+For $\mu$-almost every datum, a finite constant $C_d$ exists such that, for all $\tau\ge0$,
+\begin{equation}\label{supporteq}
+ S(\tau)\le C_d+3\log(2+\tau),\qquad 1+I(\tau)\le C_d e^{S(\tau)} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Start in a fixed compact data set. At integer time $j$ its image lies in $0\le m,u\le C(1+j)$, $|y|\le C(1+j)$. By Lemma~\ref{jac} the initial measure giving $S(j)>3\log(2+j)$ is $O((2+j)^{-3})$. The initial measure giving $|y(j)|<(2+j)^{-5}$ is also $O((2+j)^{-3})$, since the Jacobian is at least one. Summability and monotonicity of $S$ give the first estimate and, eventually,
+\begin{equation}\label{tiny}
+ |y(j)|\ge(2+j)^{-5}.
+\end{equation}
+
+Write $W_0=r^2+b^2+n^2+a^2$. Integration of the equations for $x,z$ gives
+$\int_0^\tau W_0\,\dd t\le C(1+S(\tau))$. Also
+$(H^2)'=4E(H^2-2Hs)\ge 2EH^2-8Es^2$.
+Hence
+\begin{equation}\label{cost}
+ \int_0^\tau (W_0+EH^2)\,\dd t\le C(1+S(\tau)).
+\end{equation}
+An exact differentiation of \eqref{I} gives
+\begin{align}
+ I'-2\rho I={}&-(r^2+a^2/6)m-(b^2+4a^2/3)u-\rho v \nonumber\\
+ &+ W_0-\rho(6+x-z)/3+(1+x)E/3 .\label{Idot}
+\end{align}
+As $|x|,|z|\le2$, it follows that $(e^{-S}I)'\le e^{-S}(W_0+E)$. We must control time spent with $E$ large but \eqref{cost} small.
+
+Let $D_\delta$ be the set $y^2+s^2+B^2<\delta^2$ for a sufficiently small fixed $\delta$. Off $D_{\delta/2}$ one has $E\le C_\delta(W_0+EH^2)$, since $Es^2=n^2$. Inside $D_\delta$, put $h_0=y-s$. From \eqref{smooth},
+\[
+ h_0'=2h_0+f,\qquad s'=-2s+g,\qquad
+ |f|+|g|\le C\delta^2(|h_0|+|s|).
+\]
+On every closed interval $[\alpha,\beta]$ in the closure of this region,
+\begin{equation}\label{saddle}
+ |h_0(t)|+|s(t)|\le C\delta(e^{-(t-\alpha)}+e^{-(\beta-t)}).
+\end{equation}
+Indeed, integrate the first equation backward and the second forward. Divide the resulting estimates by the sum of exponentials on the right, and take a supremum. The ratio of the weights at $t'$ and $t$ is at most $e^{|t'-t|}$, so convolution with $e^{-2|t'-t|}$ costs at most $2$. Absorb the term proportional to $\delta^2$. Applying \eqref{tiny} at an integer nearest the midpoint gives $\beta-\alpha\le C_d\log(2+\beta)$. This also covers short intervals and bounded midpoints by increasing $C_d$.
+
+Among components of time in $D_\delta$ up to time $\tau$, at most $C(1+S(\tau))$ meet $D_{\delta/2}$. Indeed each such passage except a possible initial one crosses the intervening annulus at bounded speed. The integrand in \eqref{cost} has a strictly positive lower bound on that annulus. Consequently
+\[
+ \int_0^\tau E\,\dd t\le C_d(1+S(\tau))\log(2+\tau).
+\]
+By \eqref{Idot} this first gives $1+I\le C_d e^S(1+S)\log(2+\tau)$. In the closure of $D_\delta$ we have $z\le\sqrt3+\delta$, hence $m+2l\le C I$. Equation \eqref{clock} now gives
+$\tau\le C_d e^S(1+S)\log(2+\tau)$ there. Thus $\log(2+\tau)\le C_d(1+S)$ there, for instance by bounding $\log(2+\tau)$ by $C\sqrt{2+\tau}$. Use this estimate at the right endpoints of the same truncated passages in \eqref{saddle}. It improves the total integral of $E$ up to any time to $C_d(1+S)^2$. In particular
+\[
+ \int_0^\infty e^{-S}(W_0+E)\,\dd t\le C_d
+       \sum_{j\ge0}e^{-j}(2+j)^2<\infty
+\]
+by partitioning according to $j\le S<j+1$, also if $S$ is bounded. Integrating \eqref{Idot} with factor $e^{-S}$ finishes the proof. Exhaust the manifold by compact sets.
+\end{proof}
+
+\subsection{Sampling in an arbitrary open set}
+Fix a nonempty open set $\mathcal O\subset M$. Take a compact $D\subset\mathcal O$ of positive measure on which \eqref{supporteq} holds with a common constant. Such bounds are measurable by continuity and rational times. In all sampling statements choose $d$ from normalized $\mu|_D$ and independently $\tau$ uniformly in $[T,11T/10]$. All constants here may depend on $D$. Put $W=(m,u,v)$.
+
+\begin{lemma}\label{sample}
+For all large $T$, $cT\le m+2l\le CT$ at sampled states. Their distribution has density at most
+\begin{equation}\label{occupation}
+ C T^{-1}(1+I)^{-2}
+\end{equation}
+relative to $\mu$. If $T^{-1/2}\le\eta\le1/10$, the probability that $\min W<\eta T$ is at most $C\eta^{1/5}$. On $\min W\ge\eta T$, the distribution of $(W/T,\phi,\operatorname{sign}y)$ has density at most $C\eta^{-2}$ relative to ordinary volume times counting measure.
+\end{lemma}
+\begin{proof}
+The first assertion follows from \eqref{clock} and \eqref{supporteq}. To prove \eqref{occupation}, change variables by the time-$\tau$ flow for each $\tau$. The inverse Jacobian at an image point is bounded by $C(1+I)^{-2}$. The set of all nonnegative times for which this point has a preimage in $D$ has uniformly bounded diameter. Indeed, the difference between two such times is a forward travel time from $D$ to $D$, bounded by \eqref{clock}, compactness and \eqref{supporteq}.
+
+If $l\le\delta T$ with $\delta$ small we have $m\ge cT$. Let $\theta$ be the angular distance of $(Z,s)$ to the nearer of the two directions $(\sqrt3,\pm1)$. Since $z\le\sqrt3 Z+|s|$ and $Z^2+s^2\le1$, we have $2-z\ge c\theta^2$. Consequently $1+I\ge c(1+l+T\theta^2)$. In the coordinates $m,l,y,\phi$ the allowed length in $y$ at fixed $l$ is at most $C(1+l)$. Integrating \eqref{occupation} gives probability at most
+\[
+ C\int_0^{\delta T}(1+l)\int_0^\pi (1+l+T\theta^2)^{-2}\,\dd\theta\,\dd l
+ \ \le C\sqrt{\delta+T^{-1}} .
+\]
+On $l\ge\delta T$, the bound \eqref{occupation} is $C\delta^{-2}T^{-3}$, and the part of the logarithmic box with $\min W<\eta T$ has $\mu$-measure $O(\eta T^3)$ since $|y|\le v+\log2$. Taking $\delta=\eta^{2/5}$ proves the probability bound, increasing the constant for moderate $\eta$. For the final assertion, use $l\ge\eta T$ and $|\dd y/\dd v|=1/|H|\le 2$ there.
+\end{proof}

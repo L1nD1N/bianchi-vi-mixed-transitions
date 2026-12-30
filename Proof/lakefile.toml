@@ -1,0 +1,20 @@
+name = "bianchi_mixed"
+version = "1.0.0"
+defaultTargets = ["Bianchi32"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "BianchiZero"
+
+[[lean_lib]]
+name = "BianchiPast"
+
+[[lean_lib]]
+name = "BianchiAttractor"
+
+[[lean_lib]]
+name = "Bianchi32"

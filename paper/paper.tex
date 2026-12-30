@@ -1,0 +1,96 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,graphicx}
+\definecolor{ink}{RGB}{18,50,73}
+\definecolor{link}{RGB}{14,83,93}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Mixed transitions in exceptional vacuum Bianchi cosmology},pdfauthor={L1nD1N and OpenAI Codex (AI co-author)}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt plus 1pt minus 1pt}
+\setlength{\parindent}{1.2em}
+\setlength{\jot}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Mixed transitions in exceptional Bianchi $\VI$}}
+\fancyhead[R]{\small\color{ink}Baire genericity}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\VI}{\mathrm{VI}_{-1/9}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\ang}[2]{\langle #1,#2\rangle}
+\newcommand{\pre}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\numberwithin{equation}{section}
+\linespread{1.06}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries Mixed transitions in exceptional vacuum\\[4pt] Bianchi $\VI$ cosmology\par}
+\vspace{10pt}
+{\large L1nD1N and OpenAI Codex (AI co-author)}\\[5pt]
+{\small Research manuscript \enspace$\cdot$\enspace Not peer reviewed}
+\end{center}
+\begin{abstract}
+We investigate the single-transition inclusion of Lappicy and Uggla in the Baire sense. We prove that, for a residual set of expanding vacuum data, the past limit set contains a point on a mixed curvature and frame transition with a uniform lower bound on the product of its amplitudes. The argument uses a smooth change of variables, a volume estimate for long regular segments, and finite-time comparison of the exact equations with reflected null lines. A family of such lines issuing from a common null point can be aimed at a right-angled corner. Varying the data then synchronizes two activations of the exact system. The topological result is formalized in Lean 4.
+\end{abstract}
+
+\section{Question and statement}
+Write $(x,z,r,b,n,a)=(\Sigma_1,\Sigma_3,R_1,R_3,N_-,A)$ and $\Sigma_2=-x-z$. Time $\tau$ increases toward the singularity. We work with equations (9)--(11) of \cite{LU} on the compact set
+\begin{equation}\label{X}
+ \mathcal X=\{(x^2+xz+z^2)/3+r^2+b^2+n^2+a^2=1,\quad xa+2bn=0\}.
+\end{equation}
+Set $\rho=n^2+a^2$. The system is
+\begin{equation}\label{ode}
+\begin{aligned}
+ x'&=2\rho x-6b^2+8n^2, & b'&=(2\rho+2x+z)b-4na,\\
+ z'&=2\rho z+6r^2-4n^2-3a^2, & n'&=(-2+2\rho-2x)n+3ba,\\
+ r'&=(2\rho-x-2z)r, & a'&=(2\rho+z-2)a .
+\end{aligned}
+\end{equation}
+The constraint errors (left side minus right side in each equation of \eqref{X}) evolve by an upper triangular homogeneous linear system with diagonal entries $4\rho,4\rho+z-2$ and upper entry $-a$. The vector field on $\mathcal X$ is complete. Denote the flow by $\Phi_\tau$. The signs of $a,r$ are invariant. Our data manifold is
+\[
+ M=\mathcal X\cap\{a>0,\ r>0\}.
+\]
+It has global coordinates $(z/a,b/a,n/a,\log(r/a))$ in $\RR^4$. Indeed $x/a=-2(b/a)(n/a)$ and the first constraint fixes the scale. In particular $M$ is Baire. We use its smooth volume class.
+
+\begin{theorem}\label{main}
+For $\epsilon=1/16$ and $N\in\mathbb N$ define
+\[
+  \mathcal U_N=\{d\in M:\ \exists\,\tau>N,\quad |rn|(\Phi_\tau d)>\epsilon,\quad
+                       (a^2+b^2)(\Phi_\tau d)<e^{-N}\}.
+\]
+Each $\mathcal U_N$ is open and dense in $M$. In particular $\mathcal G=\bigcap_{N\in\mathbb N}\mathcal U_N$ is a dense $G_\delta$. Each datum in $\mathcal G$ has a past limit point with $a=b=0$ and $|rn|\ge\epsilon$. The set of data with $|rn|>\epsilon$ at arbitrarily late times is also a dense $G_\delta$.
+\end{theorem}
+
+Conjecture 3.2 of \cite[version 3, p.~23]{LU} is the inclusion
+\[
+ \mathcal A\ \subseteq\ \mathcal K^\#\cup\mathcal T_{R_1}\cup
+                  \mathcal T_{R_3}\cup\mathcal T_{N_-}=:\mathcal S .
+\]
+This is the Kasner circle and the three single transitions. On $\mathcal X\cap\{r\ge0\}$ the target is exactly the closed set $a=rb=rn=bn=0$. The limit point in Theorem~\ref{main} lies in $\mathcal T_{R_1N_-}$, which Conjecture 3.1 allows and Conjecture 3.2 omits.
+
+For precision, let $\Omega(d)=\bigcap_{t>0}\overline{\{\Phi_s d:s\ge t\}}$ and let $\mathcal A(G)=\overline{\bigcup_{d\in G}\Omega(d)}$. The displayed conjecture in \cite{LU} does not specify the sense of genericity. The authors distinguish several notions later in their discussion of the Kasner map \cite[version 3, p.~25]{LU}. We test $\mathcal A(G)\subseteq\mathcal S$ for some residual $G$. Since $\mathcal S$ is closed, this is equivalent to the corresponding pointwise inclusion on $G$. Theorem~\ref{main} rules out even a nonmeagre $G$ with this property, since any such $G$ meets $\mathcal G$. The same obstruction applies on $a>0,r\ge0$ by restriction to the open dense positive half. We make no identification of these definitions with every possible usage of \emph{attractor}.
+
+The use of hyperbolic billiards in singularity dynamics has a long history, including the Lorentzian formulation of \cite{DHN} and the billiard attractor of \cite{HUR}. The volume argument has a methodological precedent in the treatment of different Bianchi types by \cite{Brehm}. Our comparison is for the constrained system \eqref{ode}, including the $a$ terms. Its purpose is to transport intervals of actual initial data over a finite but unbounded number of passages.
+ 
+The single-transition set also appears in \cite[Conjecture~5.1]{HHW} and \cite[eqs.~(38)--(39)]{Uggla}, where equality is a separate issue. The distinction between decreasing frequency and decreasing strength was emphasized in \cite[eq.~(4.105) and discussion]{Lim}. The asymptotic suppression argument in \cite[\S11]{HUR} uses stochastic considerations. The analysis of periodic networks in \cite[Theorem 4.1]{LU} presupposes confinement of the limit set to such a network. Neither gives the density of late visits in this theorem. The type I and II inclusion investigated in \cite{previous} allows mixed transitions. Here we rederive the estimates needed from the differential equations.
+
+\paragraph{Strategy.}
+In an arbitrary data ball we select a sequence of increasingly long orbit segments. Each segment admits a controlled description on overlapping scales, with losses allowed to grow slowly toward the middle of the segment. We vary one initial direction along these segments. A Lorentzian description controls the variation even through many reflections. At the final scale the available variation converges to a family of null lines with a common past endpoint and scale. The reflected family reaches a particular kind of corner. Only a fixed finite additional itinerary is used at this stage. We stop the approximation before the corner and finish directly with \eqref{ode}. In particular we do not require a theorem shadowing an infinite symbolic sequence.
+\input{volume}
+\input{geometry}
+\input{passage}
+\input{variation}
+\input{aim}
+\input{formal}
+\input{references}
+\end{document}

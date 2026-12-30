@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript and Lean proof together. See CONTRIBUTORS.md for AI contributions."
+title: "Mixed transitions in exceptional vacuum Bianchi VI₋₁/₉ cosmology"
+authors:
+  - name: "L1nD1N"
+  - name: "OpenAI Codex (AI co-author)"
+license:
+  - MIT
+  - CC-BY-4.0
+repository-code: "https://github.com/L1nD1N/bianchi-vi-mixed-transitions"

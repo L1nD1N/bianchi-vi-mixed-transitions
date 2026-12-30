@@ -1,0 +1,12 @@
+{
+  "export_bytes": 1011135,
+  "sha256": "18944481f9e942a1a6407b0ab19086f363ad8713a6584b0a86e0ed9ba4ac6da0",
+  "standard": {
+    "exit": 0,
+    "choice_in_output": false
+  },
+  "without_choice": {
+    "exit": 1,
+    "choice_in_output": true
+  }
+}

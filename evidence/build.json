@@ -1,0 +1,8 @@
+{
+  "start_utc": "2026-12-30T18:16:03.325749+00:00",
+  "threads": 2,
+  "project_build_initially_absent": false,
+  "command": "lake --no-ansi build Bianchi32",
+  "exit": 0,
+  "end_utc": "2026-12-30T18:16:22.007910+00:00"
+}

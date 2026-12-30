@@ -1,0 +1,73 @@
+{
+  "builds": [
+    {
+      "start_utc": "2026-12-30T18:16:03.325749+00:00",
+      "threads": 2,
+      "project_build_initially_absent": false,
+      "command": "lake --no-ansi build Bianchi32",
+      "exit": 0,
+      "end_utc": "2026-12-30T18:16:22.007910+00:00"
+    },
+    {
+      "start_utc": "2026-12-30T18:14:32.833652+00:00",
+      "threads": 3,
+      "project_build_initially_absent": true,
+      "command": "lake --no-ansi build Bianchi32",
+      "exit": 0,
+      "end_utc": "2026-12-30T18:23:03.761629+00:00"
+    }
+  ],
+  "same_checked_source_files": 221,
+  "same_audited_roots": 1599,
+  "identical_export": {
+    "bytes": 445515313,
+    "sha256": "6c89f1a53abc0c9acfb96936fe57d190c18acbad63e1206b930a29ac12644ce9",
+    "entry_points": 76,
+    "theorem_records_verified": 1599
+  },
+  "same_output_files": {
+    "axioms.log": "2dc96576437275b6786bb17ff773448843b354c933df916a596e768fea9f79a0",
+    "contract.log": "44422a2d7e1610c461b4c509e0554b2ba67b94bb7ff68ae34c52fb5d68c9dd7c",
+    "version.log": "e4cf4bdb1b3f0e23893e26fe7858c82292ade6b9466e70a80dd4e994436d1407",
+    "nanoda.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "replay.log": "920cd97c0c8fe932139ac5d7ea66bd3d309c84d4a66abe732493b151ca5f033d",
+    "roots.tsv": "1b29552b3b8147fd20f66d04fd650f047b4237ab531b17b39bedda11ad594320",
+    "proof-paths.tsv": "067612e70513ca10b3414ab57b8924d36c0444f3e89929ba6620ff7d4b8610c3",
+    "direct-uses.tsv": "4f26030be5e49f6e5b18d25159f4781c19cebe4631b6ae93c571831954fbdbe8",
+    "modules.dot": "f13d5f6eb4c94a4aacfad4a75df47428602758e3ffb4fe00802ec863804f6c1b",
+    "control.json": "b0faf035aba0588164763a7911e136a9dda393ec53028880d16b257c31eedd09",
+    "pins.json": "7f853bad270e42318f48d572f90a4c9d184770fb7560fbfa63fb41c73eb93ee9"
+  },
+  "clean_build_log_sha256": "f3dc1a8a8cb218f59d7521b15bb302839e241d578dfbcc18aaf64997d63c9bc7",
+  "dependency_cache_shared": true,
+  "upstream_revision": "6087fc62bea159f9edbf8964e80244e7ca8a9672",
+  "byte_identical_upstream_inputs": {
+    "Proof/BianchiAttractor.lean": "1dcb42eafffaaac4bb0b6d1184eaaa6155f962fda3f4e6887fb86a3ae64c7c95",
+    "Proof/BianchiAttractor/Barrier.lean": "d4963e9896d68af0fe24bd3f7a66bc327c225e7b2d0913e59444de2d0cf62223",
+    "Proof/BianchiAttractor/Bounds.lean": "19a93e8dce540a4c210767a3482790051ef72c6d50f6e860eed958913e2746c6",
+    "Proof/BianchiAttractor/Conjecture.lean": "cc44be940afb4673c6aef37068bab2b3f7ed3672b4b94d828103e2bedad8ac56",
+    "Proof/BianchiAttractor/Determinant.lean": "c4e21123a042640d0e649bea7ca9fb4c61c8c9c370f485fccf6a80fffeeb170b",
+    "Proof/BianchiAttractor/Divergence.lean": "d7a739010506e7e29f2e57fa864d544948aa3cd54b3a721035bff7144c4bf8aa",
+    "Proof/BianchiAttractor/Escape.lean": "8b16596f1e5527b92db63b5da877ae2685e437cec481404da331394f00fa8dfd",
+    "Proof/BianchiAttractor/Euler.lean": "e3069505cd80e0ad67b9a89fbe2e76271fd15fc93a586fca73e94b7d11a75691",
+    "Proof/BianchiAttractor/Expansion.lean": "63cd9fc55b09afd6656d8f03347e2c4ddd5bcceee8cec702cabf466b30e08e9c",
+    "Proof/BianchiAttractor/Formulation.lean": "2b5d84c15ade92de39a2840da9b808f8c5fb9af74357dc3af506e102e8d135e9",
+    "Proof/BianchiAttractor/Generic.lean": "9fcf03d9af5e9996cf0d04bd2a2ead430f23266e2856ad7d1a0f751feeb73f58",
+    "Proof/BianchiAttractor/Lift.lean": "87ec80da7eb602101b8894c411b4e5c121f45fde43fb6e7968597a2f0db666a3",
+    "Proof/BianchiAttractor/Main.lean": "2b49fe9879cddec07e3550695f5eac47fe424e60d28ba15bd074bb34b50ebf44",
+    "Proof/BianchiAttractor/Null.lean": "179d5db35c67c676f2f519b09a0e77dcd5244e2a187850c2c0fafb6b03b74a52",
+    "Proof/BianchiAttractor/Power.lean": "eaa80c76ddb2cfcbbac35dea0d2a51a4ff5c8b1ec7ce97aad34150324b46960b",
+    "Proof/BianchiAttractor/Ratios.lean": "fd3bd9c694d55341d363cbb0c6f4048d34c7a67053de6000f0fbe09c6bb21d31",
+    "Proof/BianchiAttractor/Sector.lean": "90e7f7b56cfa28fb2b3d27dd040d2a7de3777908d0f86cbe52e05b61cba8c733",
+    "Proof/BianchiAttractor/Sign.lean": "cb6e9dbd9878a3c2432b7d68f41327bc619dc701b6353660faa32b6d043b5fbd",
+    "Proof/BianchiAttractor/Trapping.lean": "220347b11ae72c5fded0a8fed86234c835457c2e7c4890cd08ac481f3999aaa1",
+    "Proof/BianchiPast/Coordinates.lean": "135e7b70c1c3bb8be5002a45253082e6856e5f8744e3add1e569d1d1dce3778f",
+    "Proof/BianchiPast/Path.lean": "b5372825b46f161995686d0de9a8573ac27e444293bd95726f077434d1105f92",
+    "Proof/BianchiZero/Basic.lean": "deb18e8f90231e7d83ab9082addb3cf156839eebf2ccbf8319b12ccd988d49c6",
+    "Proof/BianchiZero/Continuation.lean": "2408ef52e100524c8972576207bfe3ac8e6c626da68b1df4c3855bf0684e6541",
+    "Proof/BianchiZero/State.lean": "7ccaf8ff42f06138f0529718050e28b5f47194a663c62bf2818f35a85efea084",
+    "Proof/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "UPSTREAM-MIT.txt": "21e2a06daa12d46d87254a89938072ce5a8ecb7682377f2ae093b9a3e9c09ce3",
+    "UPSTREAM-ATTRACTOR-LICENSE": "21e2a06daa12d46d87254a89938072ce5a8ecb7682377f2ae093b9a3e9c09ce3"
+  }
+}

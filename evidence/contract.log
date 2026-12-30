@@ -1,0 +1,26 @@
+Bianchi32.Transport.sampling : Transport.Sampling
+Bianchi32.Transport.continuation : Transport.Continuation
+Bianchi32.main :
+  (∀ (N : ℕ), IsOpen (Bianchi32.near N) ∧ Dense (Bianchi32.near N)) ∧
+    IsGδ (⋂ N, Bianchi32.near N) ∧
+      Dense (⋂ N, Bianchi32.near N) ∧
+        (∀ d ∈ ⋂ N, Bianchi32.near N, ∃ q ∈ omegaSet (orbit ↑d), q ∈ mixedR1N ∧ 1 / 16 ≤ strength q) ∧
+          (IsGδ (repeats (1 / 16)) ∧ Dense (repeats (1 / 16))) ∧
+            (∀ (G : Set Data), (∀ d ∈ G, omegaSet (orbit ↑d) ⊆ singles) → IsMeagre G) ∧ ¬BaireInclusion
+Bianchi32.baire_refutation : ¬BaireInclusion
+Bianchi32.mixed_for_equations :
+  {d |
+      (∃! g, g 0 = stateOf ↑d ∧ LUOrbit g) ∧
+        ∀ (g : ℝ → State),
+          g 0 = stateOf ↑d →
+            LUOrbit g →
+              ∃ q,
+                MapClusterPt q atTop g ∧ ((q ∈ space ∧ q 5 = 0 ∧ q 3 = 0 ∧ q 4 ≠ 0) ∧ 0 < q 2) ∧ 1 / 16 ≤ |q 2 * q 4|} ∈
+    residual Data
+Bianchi32.source_witness (G : Set InitialState) (hG : G ∈ residual InitialState) :
+  ∃ p ∈ limitsFrom G, p ∈ mixedR1N ∧ 1 / 16 ≤ |p 2 * p 4| ∧ p ∉ singles
+Bianchi32.source_refutation : ¬∃ G ∈ residual InitialState, closure (limitsFrom G) ⊆ singles
+Bianchi32.positiveChart : Data ≃ₜ { q // allowed q ∧ 0 < q 5 ∧ 0 < q 2 }
+Bianchi32.solution_iff (y : Vec) (g : ℝ → State) : g 0 = stateOf y ∧ LUOrbit g ↔ g = orbit y
+Bianchi32.singles_exact : singles = {q | q ∈ space ∧ 0 ≤ q 2 ∧ q 5 = 0 ∧ q 2 * q 3 = 0 ∧ q 2 * q 4 = 0 ∧ q 3 * q 4 = 0}
+Bianchi32.singles_closed : IsClosed singles

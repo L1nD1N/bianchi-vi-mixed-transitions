@@ -1,0 +1,6 @@
+Proof/.lake/
+__pycache__/
+*.pyc
+paper/*.log
+paper/*.aux
+paper/*.out

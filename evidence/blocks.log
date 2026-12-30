@@ -1,0 +1,25 @@
+finite corner test {'offset': 0.6816038707797226, 'gap': np.float64(-1.1102230246251565e-15), 'm': np.float64(1.0397207708399165), 'v': np.float64(1.0397207708399177), 'strength': np.float64(0.10848695774138026), 'drift': np.float64(2.8976820942716586e-14)}
+flip word 3f2 margin 0.245 gain 2.7973
+128 T*pos 1.225124 T*deltaLogJ 0.20398 angle 5.6e-14 gradient 1.2e-11
+512 T*pos 1.225124 T*deltaLogJ 0.203858 angle 7.3e-14 gradient 3.5e-11
+2048 T*pos 1.225124 T*deltaLogJ 0.203828 angle 6e-14 gradient 1.9e-10
+frame word 212 margin 0.119 gain 1.0
+128 T*pos 2.33869 T*deltaLogJ 0.587757 angle 3.2e-14 gradient 7.9e-11
+512 T*pos 2.33869 T*deltaLogJ 0.58877 angle 1.3e-14 gradient 3.3e-10
+2048 T*pos 2.33869 T*deltaLogJ 0.589024 angle 4.2e-14 gradient 6.8e-11
+all word 3f121 margin 0.106 gain 2.8739
+128 T*pos 2.813479 T*deltaLogJ 0.426739 angle 9e-13 gradient 5.3e-10
+512 T*pos 2.813479 T*deltaLogJ 0.426205 angle 7e-14 gradient 1.2e-10
+2048 T*pos 2.813479 T*deltaLogJ 0.426072 angle 3e-14 gradient 3.9e-10
+same word 232 margin 0.105 gain 1.5667
+128 T*pos 0.82343 T*deltaLogJ 0.365174 angle 3.6e-13 gradient 6.7e-10
+512 T*pos 0.82343 T*deltaLogJ 0.364783 angle 8.3e-14 gradient 7.9e-11
+2048 T*pos 0.82343 T*deltaLogJ 0.364686 angle 1.8e-13 gradient 1.1e-10
+long word 3f23f23f margin 0.108 gain 10.1347
+128 T*pos 4.408318 T*deltaLogJ 0.322694 angle 1e-11 gradient 2.8e-09
+512 T*pos 4.408318 T*deltaLogJ 0.322999 angle 3e-14 gradient 1.7e-09
+2048 T*pos 4.408318 T*deltaLogJ 0.323075 angle 5.8e-13 gradient 1e-09
+max angle 1.035438401686406e-11
+max angular_derivative_error 2.7634696753153776e-09
+max S_error 5.667466496106499e-12
+max constraint_error 3.08619796385301e-12

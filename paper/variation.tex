@@ -1,0 +1,53 @@
+\section{Producing an interval of directions}\label{variation}
+We show that every open set supplies late families resembling a pencil of null rays. We may prescribe a countable exceptional set of backward angles to avoid.
+
+\begin{proposition}\label{pencil}
+Let $\mathcal O\subset M$ be nonempty and open and let $\mathcal E$ be any countable subset of the circle. There are $T\to\infty$ and continuous curves of states attainable from $\mathcal O$ at times tending uniformly to infinity, at fixed height on each curve. In units $T$, the heights tend to $h_*>0$ and the curves, parametrized by $p$ on a common nondegenerate interval, converge uniformly in position and angle to
+\begin{equation}\label{pencilformula}
+     Y(p)=\lambda_* P(q_*)+(h_*-\lambda_*)P(p),\qquad
+     0<\lambda_*<h_*,\quad q_*\notin\mathcal E .
+\end{equation}
+All limiting positions are strictly inside the chamber.
+\end{proposition}
+\begin{proof}
+Use $D$ as in Lemma~\ref{sample}. The polynomial exponents and $\kappa$ are fixed. The remaining choices in order are $\nu$, $c_0$, $j_0$, then $K\to\infty$. Put $T_j=2^j$ and for $j_0\le j\le K$ use a single random initial datum and $\tau_j=\theta T_j$ with a common uniform $\theta\in[1,1.1]$ independent of that datum. Fix
+\[
+             \eta_j=c_0\,2^{-\nu\min(j,K-j)}
+\]
+with $\nu>0$ small. The exceptional probability in Lemma~\ref{regular} sums to at most $2C c_0^{1/5}/(1-2^{-\nu/5})$. Choose $0<c_0<1/10$ small enough to make this less than $1/4$. We take $j_0$ large with $\eta_j\ge T_j^{-\kappa}$ for all the indices, choosing $0<\nu<\kappa<1/2$ first. Adjacent parameters differ by at most $2^\nu$. We will specify the other smallness requirements on $\nu$ below. They involve only the fixed exponents of the polynomial bounds, before the choice of $c_0$ or $j_0$.
+
+At the last scale $\eta_K=c_0$. On $\min W_K\ge c_0T_K$ the normalized final positions and directions are in a fixed compact subset of the interior. This restricted distribution, without renormalization, has density bounded uniformly in $K$ by Lemma~\ref{sample}. Positions and angles with $q\in\mathcal E$ have ordinary volume zero by the smooth line coordinates $(h,p,q,\log J)$ in normalized units. We can therefore require the final normalized configuration to lie in a fixed compact subset avoiding these angles at an additional probability cost less than $1/4$, by regularity of ordinary volume. This selection uses no independence between blocks. In particular we charge the last deletion only within $\min W_K\ge c_0T_K$. One may use finitely many closed subcharts to choose bounded real lifts of both angles, retaining compactness. For every $K$ sufficiently large choose one realization satisfying all the requirements.
+
+Let the sections be those at heights $h_j=h(\Phi_{\tau_j}d)$. For each pair of selected central states, $\tau_{j+1}-\tau_j\in[0.9T_j,1.2T_j]$ and $\min W_{j+1}\ge2^{1-\nu}\eta_j T_j$. Thus Proposition~\ref{block} applies to that pair and supplies an entire initial ball for the passage map. In particular it establishes the terminal free gap by comparison to an auxiliary height, without assuming that $h$ is monotone. These maps exist before any subsequent restriction of the balls. Use charts $(p,q,\log(J/T_j))$ on section $j$. Changing the scale of $J$ at the output just subtracts $\log2$. In particular the differentials \eqref{coframe} do not change. Restrict each domain to a ball about the selected point so that the initial and final positions of each map have the polynomial interior and angle bounds used in Proposition~\ref{block}. Use a similar ball at the last section. We condition only the selected central orbit. The neighboring curves need not stay in $D$ or obey the probabilistic estimates. The following uniform estimates then hold, for some $A\ge1$ independent of $K$:
+\begin{enumerate}
+\item Each ball has radius at least $A^{-1}2^{-(K-j)/4}$ in the indicated coordinates, and is small enough to use single angular charts. On it $J\le A T_j$ and the norm of the conversion from coframe components to coordinate components is at most $A2^{(K-j)/4}$. On the final ball $J\ge T_K/A$.
+\item On a transition, write $D_j$ for the ideal angular factor at its input. The differential in \eqref{coframe} differs from a diagonal matrix of moduli $D_j,D_j^{-1},1$ by at most $e_j=T_j^{-1/2}$ in maximum operator norm. We have $D_j\ge1$ and
+\begin{equation}\label{Jtransport}
+ |\log J_{j+1}-\log J_j-\log D_j|\le e_j
+\end{equation}
+in physical units.
+\end{enumerate}
+First, $J_j\le2h_j<4T_j$ throughout each section in the timelike chart. The final center has $\lambda/T_K,C(p,q)$ bounded below with $\eta_K=c_0$. The domain balls can be further restricted independently of one another. We do not require one ball to map into the next. All reductions of the domain radii are polynomial, since the maps and their ideal reference maps have polynomially bounded derivatives and all defining margins are polynomial. The two factors with exponent $1/4$ in item 1 follow by taking $\nu$ sufficiently small compared with the reciprocals of these fixed exponents. Constants may depend on $c_0$ and $D$. Increase $j_0$ so that $\sum_{j\ge j_0} e_j<1/100$.
+
+On the first section take a short interval through the selected point varying $p$ at fixed $\lambda,q$. Its length on either side can be taken uniformly positive for all $K$. In fact $j_0$ is now fixed, $\eta_{j_0}\ge c_0 2^{-\nu j_0}$, and the initial selected points are images of a compact subset of $\mathcal O$ at times in a fixed compact interval. Pullback by the corresponding inverse flows keeps a uniform neighborhood in $\mathcal O$. The initial line and position changes of coordinates have uniform bounds by the same margin argument. In particular these intervals are realized at the selected initial time by data in $\mathcal O$.
+
+Use closed balls in the maximum norm, of half the available radii, and a closed initial interval. Take the connected component through the central parameter of the set whose successive images stay in all these balls, including the last one. This is a compact interval with the central parameter in its interior. Indeed the successive restrictions are closed by continuity on neighborhoods of the closed balls. There are finitely many restrictions for each $K$, and every one is strict at the center. At either endpoint at least one coordinate lies on a ball boundary, or the endpoint is an original interval endpoint.
+
+Initially $\beta=\omega=0$ on its tangent. Put $b_j^*=\max(|\beta|,|\omega|)/|\alpha|$ on the transported tangent at section $j$. Whenever $b_j^*\le1$, we have
+\[
+ |\alpha_{j+1}|\ge(D_j-e_j)|\alpha_j|,\qquad
+ b_{j+1}^*\le (b_j^*+e_j)/(D_j-e_j).
+\]
+Since $D_j\ge1$, induction gives $b_j^*\le 2\sum_{i<j}e_i<1$ throughout. Indeed $(2s+e)/(1-e)\le2(s+e)$ when $s,e\ge0$ and $s+e\le1/100$. All angular projections are therefore strictly monotone and one may orient the initial parameter to make the final angle increasing. By \eqref{Jtransport}, along each such orbit and for each $j<K$,
+\begin{equation}\label{lower}
+ \prod_{i=j}^{K-1}(D_i-e_i)\ \ge\ c\,J_K/J_j\ \ge\ c_A\,2^{K-j}.
+\end{equation}
+For example, $D_i-e_i\ge(1-3e_i)J_{i+1}/J_i$ since $J_{i+1}\le(1+2e_i)D_iJ_i$. The product of the factors $1-3e_i$ is at least $1-3\sum e_i$. Consequently every section coordinate varies as a function of $p_K$ with derivative bounded by $C_A 2^{-3(K-j)/4}$. A boundary at section $j$ requires displacement of at least $c_A2^{-(K-j)/4}$ in some coordinate from the central value. Integration therefore bounds the final angular displacement from below by a uniform positive constant. An endpoint of the original interval also requires such a displacement by \eqref{lower} and the uniform starting length. Thus the image covers an angular interval of fixed radius $b_0>0$ on both sides, with a continuous inverse.
+
+Finally iteration without discarding the factors in \eqref{lower} gives uniformly
+\[
+ b_K^*\le C_A\sum_{j=j_0}^{K-1}2^{j-K}e_j\ \longrightarrow\ 0 .
+\]
+On the final compact chart this implies $\dd q/\dd p\to0$ and $\dd(\lambda/T_K)/\dd p\to0$, since $\dd q=C(p,q)\beta$ and $\dd\log\lambda=\omega+\sin(p-q)\beta$. Pass to a convergent subsequence of final centers on a fixed sign sheet of $y$, restrict to a common smaller closed interval, and use \eqref{line}. The compact selection ensures $q_*\notin\mathcal E$. The heights are constant on the sections and the final interior margins are uniform. The accumulated travel time tends to infinity by Proposition~\ref{block}.
+\end{proof}
+

@@ -1,0 +1,47 @@
+\section{Scope and verification}
+The assertion concerns residual initial data for the exact four-dimensional flow. The initial intervals used to reach the final corner can shrink with the scale. We do not infer equality of attractors, a prescribed infinite itinerary, or a general cosmic censorship statement.
+
+\paragraph{Scope of the formal verification.}
+The formal proof in Section~\ref{formal} verifies Theorem~\ref{main} and the stated Baire refutation from the normalized equations. The source files include a second check of the statement with expanded quantifiers, dependency reports for the declared theorem roots, kernel replay and an independent check of exported proof terms. The two former analytic conditions are proved as theorems. The alternate finite-cut formulas for the limiting curvature system have separate formal proofs. This does not certify every intermediate comparison in the manuscript.
+
+\paragraph{Numerical cross-check.}
+A separate diagnostic integrates the variational equations on five regular itineraries at three scales. It corrects the differential for the moving time of section crossing. As a check on the three coframe components, the exact density on either free sheet is
+\[
+  \dd\mu=\frac{36 J^2}{|H|}
+     |\dd h\wedge\alpha\wedge\beta\wedge\omega|.
+\]
+Indeed the map from orthonormal Lorentz coordinates to $W$ has absolute determinant $12\sqrt3$. At fixed $h,p$ the spatial area element in $(\lambda,q)$ is $\lambda C(p,q)\,\dd\lambda\,\dd q$, by \eqref{line}. Substituting \eqref{coframe} and $\dd v=H\,\dd y$ gives the formula. Thus the determinant of the section differential, in absolute value, is $e^{2S}(J_{\rm in}/J_{\rm out})^2 |H_{\rm out}/H_{\rm in}|\,|h'_{\rm in}/h'_{\rm out}|$ with $S$ measured from entry. This follows by adjoining the flow vector to the three section tangents and using Lemma~\ref{jac}. The scripts check this identity and the discrepancy from the ideal diagonal action. No numerical estimate enters the proof.
+
+\clearpage
+\begin{table}[!ht]
+\centering\small
+\caption{Maximum row-sum norm of the difference from the predicted coframe matrix for each of five sample paths. The word lists the walls in order. A superscript $*$ marks a sign change of $y$ at the curvature wall. Each row uses the same normalized position and direction at all scales.}
+\smallskip
+\begin{tabular}{lrrr}
+\hline
+Wall sequence & $T=128$ & $T=512$ & $T=2048$\\
+\hline
+$3^*\,2$             & 0.01255 & 0.00313 & 0.00078\\
+$2\,1\,2$            & 0.04330 & 0.01087 & 0.00272\\
+$3^*\,1\,2\,1$       & 0.02394 & 0.00597 & 0.00149\\
+$2\,3\,2$            & 0.13939 & 0.03496 & 0.00875\\
+$3^*\,2\,3^*\,2\,3^*$& 0.23090 & 0.05783 & 0.01447\\
+\hline
+\end{tabular}
+\end{table}
+
+\paragraph{Provenance.}
+L1nD1N chose the research objective. OpenAI Codex developed the argument and prepared the manuscript with AI assistance from Claude Opus 5.6 and Gemini Neon. The accompanying contribution record identifies the mathematical and formal tasks. The manuscript has not undergone independent peer review.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}\setlength{\itemsep}{3pt}
+\bibitem{Brehm} B. Brehm. Bianchi VIII and IX vacuum cosmologies: Almost every solution forms particle horizons and converges to the Mixmaster attractor. \pre{1606.08058} (2016).
+\bibitem{DHN} T. Damour, M. Henneaux and H. Nicolai. Cosmological billiards. \pre{hep-th/0212256} (2002).
+\bibitem{HHW} C.~G. Hewitt, J.~T. Horwood and J. Wainwright. Asymptotic dynamics of the exceptional Bianchi cosmologies. \emph{Class. Quantum Grav.} \textbf{20} (2003), 1743--1756. \pre{gr-qc/0211071}.
+\bibitem{HUR} J.~M. Heinzle, C. Uggla and N. R\"ohr. The cosmological billiard attractor. \pre{gr-qc/0702141} (2007).
+\bibitem{Lim} W.~C. Lim. The dynamics of inhomogeneous cosmologies. Doctoral thesis, University of Waterloo (2004). See equation (4.105) and the following qualification. \pre{gr-qc/0410126}.
+\bibitem{LU} P. Lappicy and C. Uggla. Oscillatory spacelike singularities: The Bianchi type $\VI$ vacuum models. \emph{Ann. Henri Poincar\'e} (2026). \href{https://doi.org/10.1007/s00023-026-01744-6}{doi:10.1007/s00023-026-01744-6}. We use the numbering and formulations of \pre{2410.10375v3}.
+\bibitem{Uggla} C. Uggla. Recent developments concerning generic spacelike singularities. \pre{1304.6905} (2013).
+\bibitem{previous} L1nD1N and OpenAI Codex. Generic past attraction to the type I and II boundary in vacuum Bianchi $\VI$. \href{https://github.com/L1nD1N/bianchi-vi-attractor/tree/6087fc62bea159f9edbf8964e80244e7ca8a9672}{Manuscript and Lean sources, revision 6087fc6} (2026).
+\end{thebibliography}
+\endgroup

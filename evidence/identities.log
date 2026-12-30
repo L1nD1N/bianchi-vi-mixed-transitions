@@ -1,0 +1,52 @@
+ok   Gauss propagation
+ok   Codazzi propagation
+ok   u rate from B^2
+ok   v rate
+ok   slow clock
+ok   height
+ok   weighted support
+ok   frame speed
+ok   mixed speed
+ok   smooth lift: field match
+ok   smooth lift: norm
+ok   smooth lift: shear constraint
+ok   mass variation
+ok   log-coordinate divergence
+ok   time component
+ok   null condition
+ok   ray support
+ok   Lorentz reflection 1
+ok   involution 1
+ok   Lorentz reflection 2
+ok   involution 2
+ok   Lorentz reflection 3
+ok   involution 3
+ok   projective square
+ok   inversion
+ok   left side
+ok   right side
+ok   incidence
+ok   velocity 1
+ok   angular derivative 1
+ok   chord 1
+ok   neutral form 1
+ok   velocity 2
+ok   angular derivative 2
+ok   chord 2
+ok   neutral form 2
+ok   velocity 3
+ok   angular derivative 3
+ok   chord 3
+ok   neutral form 3
+ok   finite cut: product transport
+ok   finite cut: normalized mass
+ok   finite cut: exit norm
+ok   finite cut: exit sheet
+ok   finite cut: normal speed
+ok   finite cut: logarithmic time
+ok   finite cut: signed angle tangent 1
+ok   finite cut: signed angle tangent 2
+ok   finite cut: mass transport
+ok   finite cut: reflection limit
+ok   finite cut: reflection component
+Exact algebra checks passed: 51

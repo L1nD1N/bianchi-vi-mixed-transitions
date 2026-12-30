@@ -1,0 +1,88 @@
+\section{Reflected null lines}\label{geometry}
+For triples $Y=(h,X_1,X_3)$ use the Lorentz form with quadratic expression
+\[
+ \ang YY=-h^2+(X_1^2+X_1X_3+X_3^2)/3.
+\]
+Write $P(p)=(1,p_1,p_3)$ where $p$ parametrizes the spatial unit circle by Euclidean angle in the orthonormal coordinates $((p_3+p_1/2)/\sqrt3,-p_1/2)$. Define the three linear forms
+\[
+ w_1=X_1+2X_3,\qquad w_2=-2X_1-X_3,\qquad w_3=2(h+X_1).
+\]
+We write $w(Y)=(w_1,w_2,w_3)(Y)$ and use $W=w(Y)$ as linear coordinates, so
+\begin{equation}\label{linear}
+ h=(w_1+2w_2)/3+w_3/2,\quad
+ X_1=-(w_1+2w_2)/3,\quad X_3=(2w_1+w_2)/3.
+\end{equation}
+The same notation $W$ for the log triple means that $Y=w^{-1}(m,u,v)$.
+The closed chamber has $w_i\ge0$. Inside it
+\[
+ -\ang YY=(w_1w_2+w_2^2+w_3(w_1+2w_2))/3+w_3^2/4.
+\]
+The three Lorentz reflections $R_i$ across $w_i=0$ act on the log triple by
+\begin{align*}
+ R_1 &: (m,u,v)\mapsto(-m,u+m,v),\\
+ R_2 &: (m,u,v)\mapsto(m+u,-u,v+2u),\\
+ R_3 &: (m,u,v)\mapsto(m,u+2v,-v).
+\end{align*}
+Here the subscript numbers the walls in log order, independently of the physical symbols $R_1,R_3$ used in \cite{LU}. The ideal motion follows $Y'=P(p)$ with constant $p$ until hitting a wall. It then replaces $P$ by $R_iP/d_i$, where $d_i$ is the time component of $R_iP$. The first two $d_i$ are one. For the third, $d_3=1+w_3(P)/3\in[1/3,1)$ at an incoming hit. Along this motion $h'=1$.
+
+For the exact system away from the walls use the angle
+\[
+ (\cos p,\sin p)=\frac{(Z,s\operatorname{sign}y)}{\sqrt{Z^2+s^2}} .
+\]
+This coordinate is smooth on each sign sheet where the denominator is nonzero and $v>0$. By \eqref{smooth}, on $\min W\ge L\ge2$,
+\begin{equation}\label{free}
+ W'=w(P(p))+O(e^{-2L}),\qquad p'=O(e^{-2L})
+\end{equation}
+with the same bounds on the first two spatial derivatives of the errors in $W,p$. In fact $H=\operatorname{sign}(y)\sqrt{1-e^{-2v}}$. The variable $h$ of \eqref{linear} satisfies $h'=1-2\rho+E/3$. The ideal motion is used only on controlled finite segments.
+
+\subsection{Coordinates on oriented lines}
+At any future timelike $Y$ the oriented null line of direction $P(p)$ has a unique representation
+\begin{equation}\label{line}
+ \begin{aligned}
+ Y&=\lambda P(q)+(h-\lambda)P(p), &&0<\lambda<h,\\
+ J&=-\ang{Y}{P(p)}=\lambda\,C(p,q), &&C(p,q)=1-\cos(p-q).
+ \end{aligned}
+\end{equation}
+Indeed $Y-tP(p)$ is null at $t=-\ang YY/(2J)$, strictly between $0$ and $h$. Write $\lambda=h-t$. These line coordinates ignore travel along the line. In terms of the logarithms,
+\[
+ J=(2-p_3)m/6+(4+p_1)u/6+v/2 .
+\]
+Let $g$ be a Lorentz transformation preserving future time orientation. Write its action on normalized null vectors as $gP(p)=d(p)P(\gamma(p))$. Differentiating gives a sum of a multiple of the new null vector and a multiple of its unit tangent. The two are Lorentz orthogonal. Taking the square of this sum, and using preservation of the form also on pairs of null vectors, gives
+\begin{equation}\label{lorentz}
+ |\gamma'(p)|=1/d(p),\quad C(\gamma(p),\gamma(q))=C(p,q)/(d(p)d(q)),\quad
+ J_{\rm out}=J/d(p).
+\end{equation}
+A reflected line is precisely the image by the corresponding reflection since it fixes the contact point. Products act by the same formulas. In the following three differential forms on oriented lines,
+\begin{equation}\label{coframe}
+ \alpha=\dd p,\qquad
+ \beta=\dd q/C(p,q),\qquad
+ \omega=\dd\log J-\cot((p-q)/2)\,\dd p ,
+\end{equation}
+the action is diagonal with entries of absolute values $D,1/D,1$, where $D=1/d(p)$. The last form is invariant, as follows by differentiating the chord identity in \eqref{lorentz} with respect to $p$ holding $q$ fixed. The first two entries have the same sign. For any actual ideal itinerary $D\ge1$. Curves with $\beta=\omega=0$ have constant $q,\lambda$.
+
+\subsection{Finite itineraries with polynomial margins}
+We make the meaning of polynomial bounds precise. On normalized positions $Y/T$ all fixed upper bounds are independent of $T$. For a parameter $0<\eta<1/10$, write $\mathcal P$ for a bound $C\eta^{-A}$ with fixed finite positive $C,A$. These constants can increase a finite number of times. A polynomial lower bound means at least $\mathcal P^{-1}$. In particular no estimate may use a product of an unbounded number of factors $\mathcal P$.
+
+\begin{lemma}\label{regular}
+For all large $T$ and $T^{-1/2}\le\eta<1/10$, in the sampling of Lemma~\ref{sample}, except with probability at most $C\eta^{1/5}$, the normalized state $Y/T,p$ has the following properties. Its three wall distances are at least $\eta$. For the ideal motion from this point for normalized duration $4$, all of the following hold with polynomial bounds.
+\begin{enumerate}
+\item All reflection products along the path and their inverses have norm at most $\mathcal P$. The number of hits is at most $\mathcal P$.
+\item On each straight segment each $|w_i(P)|$ and $|p_1|$ are at least $\mathcal P^{-1}$. At any hit the other distances have a polynomial lower bound. Between successive hits there is a polynomial lower bound on flight length.
+\item On the entire path $-\ang{Y/T}{Y/T}$, $J/T$, $\lambda/T$, $(h-\lambda)/T$ and $C(p,q)$ have polynomial lower bounds.
+\end{enumerate}
+Here distances refer to the values of the specified linear forms. The angular bounds include both sides of each hit.
+\end{lemma}
+\begin{proof}
+Delete $\min W<\eta T$. Work in units $T=1$ for the geometry. Before a possible first ambiguity, the norm $-\ang YY$ is initially at least $c\eta^2$ and increases along every flight because its derivative is $2J>0$. The initial normalized time component is below $2$ for all large $T$ by $h'\le4/3$ and compactness of $D$. It stays below $6$ over the specified duration. If $g$ is a prefix product, $g^{-1}Y$ is on the original straight line $Y_0+tP(p_0)$ with $t\ge0$. Its squared timelike length is bounded above, hence $t\le\mathcal P$ since $J_0\ge c\eta$. In particular both $Y$ and $g^{-1}Y$ have bounded components after division by their common Lorentz length, up to $\mathcal P$. This bounds $g^{\pm1}$ by $\mathcal P$. Indeed the boost taking $(1,0,0)$ to a future unit vector $(b,\mathbf v)$ has blocks $b,\mathbf v^\top,\mathbf v,\mathrm{Id}+\mathbf v\mathbf v^\top/(1+b)$ in orthonormal coordinates, and the stabilizer of the time axis is compact. In fact the two unit vectors have time components at most $C\eta^{-1}$ and $C\eta^{-2}$ respectively. The two boost norms, including inverses, are at most twice their time components. Thus $\|g^{\pm1}\|\le C\eta^{-3}$, without a bound on word length. This applies at a hit also to the post-reflection product, since the reflection fixes the point. In particular any contiguous subword is a product of two bounded matrices, one a prefix and the other an inverse prefix. The remaining geometric bounds in part 3 follow from \eqref{line}, using $J\ge-\ang YY/(2h)$ and $J\le 2h$.
+
+Every product is integral in $W$ coordinates. Thus the list of all elements of the reflection group satisfying the preceding bounds has at most $C\eta^{-27}$ members, by bounding nine integer entries. For each, the future time factor $d(p)$ lies between $1/\mathcal P$ and $\mathcal P$ by applying the bounds on $g$ and $g^{-1}$ to normalized null vectors. For each such $g$, delete directions for which any $|w_i(P(\gamma(p)))|$ or $|(\gamma(p))_1|$ is below $\delta$. Each function on the outgoing circle has only simple zeros and the inverse circle derivative is polynomially bounded. Also delete states for each pair $i\ne j$ with
+\[
+ |w_i(gY)w_j(gP)-w_j(gY)w_i(gP)|<\delta'
+\]
+where $Y,P$ are the initial position and direction. For retained directions this linear form in $Y$ has norm at least $\delta/\mathcal P$, by invertibility and the lower bound on $d(p)$. More explicitly, $d(p)\ge c\eta^3$ and the inverse of the position matrix has norm at most $C\eta^{-3}$. Thus the linear form has norm at least $c\eta^6\delta$. Each inverse angular map has derivative at most $C\eta^{-3}$. Including all matrices, the deleted ordinary volume in the bounded box is at most
+\[
+             C(\eta^{-30}\delta+\eta^{-33}\delta'/\delta).
+\]
+On each sign sheet $p=\pm\phi$ modulo $2\pi$, and the linear position change has constant Jacobian. By the $C\eta^{-2}$ joint density bound in Lemma~\ref{sample}, taking $\delta=\eta^{40}$ and $\delta'=\eta^{80}$ gives additional probability at most $C(\eta^8+\eta^5)$. Each determinant is constant along the corresponding unfolded line. At a wall it forces the other distances to be at least $c\eta^3\delta'=c\eta^{83}$, since every $|w_i(gP)|\le C\eta^{-3}$. Bounded speed then gives the flight bound since the reflected velocity leaves the wall. Thus neither ambiguity nor accumulation can occur and the number of hits is polynomial.
+\end{proof}
+

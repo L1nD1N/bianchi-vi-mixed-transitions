@@ -1,0 +1,125 @@
+\section{Comparison on one time scale}\label{passage}
+We give details of the comparison because the sign changes in the momentum constraint and accumulation of derivatives can both cause difficulties. In this section take $\eta\ge T^{-\kappa}$ for a sufficiently small fixed $\kappa>0$ and $L=(\log T)^2$. Every input polynomial bound in this section has fixed constants and exponents, prescribed before $\kappa$ is chosen. We use only the exponents from Lemma~\ref{regular} and the lower bound on the final distances from the next sampling window, which has a comparable $\eta$. At each application fix these input bounds first. Every output exponent below depends only on finitely many fixed input exponents, never on $\kappa$ or on the number of reflections. We will decrease $\kappa$ after listing the estimates. Call an error rapid if it and the derivatives specified in the assertion are $O(T^{-j})$ for each fixed $j>0$. The estimates below have this property by factors $e^{-cL}$ or $e^{-T/\mathcal P}$ times powers of $T$.
+
+\begin{lemma}[One passage]\label{single}
+At an incoming section $W_i=L$ suppose the two other logs are at least $T/\mathcal P$. Suppose $-w_i(P)$, $|p_1|$ and the absolute first spatial component of $R_i P/d_i$ have polynomial lower bounds. The true motion returns to $W_i=L$ with outgoing direction $R_iP/d_i$ up to rapid error. The duration and changes of passive logs are bounded by $\mathcal P(1+L)$, with the same bound on their first derivatives in incoming angle. For an incoming sheet $\sigma=\operatorname{sign}y$, the outgoing sheet is $\sigma$ at walls 1 and 2, and $-\sigma\operatorname{sign}((R_3P/d_3)_1)$ at wall 3. The direction estimate holds in $C^1$, and derivatives with respect to the passive logs of the duration and log changes are rapid. The section crossing at exit is transverse, with a polynomial lower bound on speed. The map estimates hold on either fixed incoming sign sheet for angles in an interval of polynomial radius about the given one and passive logs greater than half their stipulated lower bound, allowing larger polynomial constants. Indeed the directional inequalities persist there by the explicit reflection formulas. In particular at the curvature wall one must exclude $p_1=-8/5$, where the outgoing first component would vanish.
+\end{lemma}
+\begin{proof}
+First omit the two passive wall terms. For $i=1,2$ this means $H=\sigma=\operatorname{sign}y$, $E=0$, and dropping the other exponential among $r^2,B^2$. The vector $(Z,\sigma s)$ has squared norm $1-e^{-2W_i}$. Its derivative is $e^{-2W_i} a_i$ with $a_1=(2\sqrt3,0)$ and $a_2=(-\sqrt3,3)$. For $\ell=W_i$ we have
+\[
+ \ell'=a_i\cdot(Z,\sigma s),\qquad \ell''=12e^{-2\ell},\qquad
+ e^\ell=\frac{\sqrt{12}}{k}\cosh(k(t-t_*)),\quad k^2=(\ell')^2+12e^{-2\ell}.
+\]
+Here $k^2\le12$ by Cauchy--Schwarz and the constraint, so $\ell\ge0$. Since $v$ remains large in these two passages, the sheet is unchanged. Thus the normal velocity reverses and the tangential velocity is unchanged. The exit angle is exactly the reflected angle. The duration is $2k^{-1}\operatorname{arcosh}(ke^L/\sqrt{12})$. Each passive rate is affine in the velocity vector, whose normal component integrates to zero on the passage. This gives all the asserted bounds for these limiting systems.
+
+For $i=3$ drop $r^2,B^2$ in \eqref{smooth}. We compute the return map of this limiting system \emph{at the finite cut}. Write
+\[
+ \varepsilon=e^{-2L},\quad \chi=\sqrt{1-\varepsilon},\quad
+ w=\sin p,\quad Z_0=\cos p,\qquad
+ (H,s,Z)_{\rm in}=(\sigma\chi,\sigma w,Z_0).
+\]
+Here $w>1/2$ by the incoming inequality. Define
+\begin{equation}\label{cutmap}
+ D=4-4\chi w+\chi^2,\qquad
+ R=\frac{4-\chi^2}{D},\qquad w_+=\frac{4\chi-(4+\chi^2)w}{D}.
+\end{equation}
+We have $1\le D\le9$ and $R-1=2\chi(2w-\chi)/D>0$ with a polynomial lower bound. On the unit circle
+\begin{equation}\label{cutcircle}
+ (R Z_0)^2+w_+^2=1,\quad
+ \chi-2w_+=R(2w-\chi),\quad
+ \partial_p(R Z_0,w_+)=R(w_+,-R Z_0).
+\end{equation}
+These identities follow by substitution. Geometrically, $(Z,sH/\chi)$ traverses a secant of the unit circle from the exterior point $(0,2/\chi)$. The multiplier $R$ gives the ratio of the two distances from that point. For $\chi=1$ the pair $(RZ_0,w_+)$ is precisely the orthonormal direction of $R_3P/d_3$, since $d_3=(5-4w)/3$ and the new first spatial component is $-4+(4-2w)/d_3$. The lower bound on $D$ gives a uniform $C^1$ error $O(\varepsilon)$ from the ideal direction. More explicitly, $|D(1,w)-D(\chi,w)|\le6\varepsilon$ gives errors at most $19\varepsilon$ for $R$ and $11\varepsilon$ for $w_+$ by subtracting the two fractions. The componentwise angular derivative errors are at most $152\varepsilon$ by \eqref{cutcircle}. The outgoing zero is at $w=4/5$ in the ideal map but at $4\chi/(4+\chi^2)$ at the finite cut. The polynomial margin on the ideal outgoing sine dominates $11\varepsilon$. Thus $|w_+|\ge\mathcal P^{-1}$ with the same sign as the ideal outgoing sine.
+
+To verify the map, put $N=n^2=s^2E$, and take $\xi'=2N\xi$, $\xi(0)=1$. Since $Z'=2NZ$ and $(sH)'=2N(sH-2)$, define
+\[
+ Z=\xi Z_0,\qquad F=s^2=1-\xi^2 Z_0^2,\qquad
+ G=sH=2-(2-\chi w)\xi .
+\]
+Then the following factorization is exact:
+\begin{equation}\label{mass}
+ N=F-G^2=\varepsilon F+D(\xi-1)(R-\xi),\qquad
+ F(R)=w_+^2,\qquad G(R)=\chi w_+.
+\end{equation}
+On $[1,R]$ we have $F\ge w_+^2\ge\mathcal P^{-1}$ and $N\ge\varepsilon F>0$. Thus the finite time integral $\int_1^\xi(2\zeta N(\zeta))^{-1}\dd\zeta$ parametrizes this entire segment. The lift $s=\sigma\sqrt F$, $H=G/s$, $y=\operatorname{artanh}H$ is smooth, even at $G=0$. Differentiation gives $s'=2(N-E)s$ and $H'=E(2H-4s)$, verifying the limiting equations. By \eqref{mass}, $E=N/F$ exceeds $\varepsilon$ strictly in the interior, so the first return to $v=L$ is exactly at $R$. At exit the sheet is $\sigma\operatorname{sign} w_+$ and the pair $(Z,s\operatorname{sign}y)$ is $(RZ_0,w_+)$. The incident and exit speeds of $v$ are $2\chi(\chi-2w)$ and $2\chi(\chi-2w_+)$, opposite in sign with polynomial margins by \eqref{cutcircle}.
+
+For the time and both passive increments integrate
+\[
+           \frac{(1,\ 2\sqrt3 Z-2N,\ 3G-\sqrt3 Z-2N+2N/F)}
+                       {2\xi N}\,\dd\xi .
+\]
+Set $\xi=1+(R-1)t$, $0\le t\le1$. Put $\delta=\min(1,|w_+|,R-1)$ and $V=\varepsilon+t(1-t)$. The factorization \eqref{mass} gives
+\[
+ N\ge\delta^2 V,\qquad |\partial_p N|\le 900 V .
+\]
+Indeed at fixed $t$ the absolute derivatives of $D,R,\xi$ are at most $4,16,16$ respectively, $1\le\xi\le R\le4$ and $|\partial_p F|\le160$. Differentiate $N=\varepsilon F+D(R-1)^2t(1-t)$ for the second bound. The vector numerator is bounded in maximum norm by $10$. Its derivative is bounded by $6000/\delta^2$, using $|\partial_p G|\le52$, $|\partial_p Z|\le20$, and $|\partial_p(N/F)|\le(|\partial_p N|+|\partial_p F|)/F$ since $N\le F$. The factor $(R-1)/(2\xi)$ and its derivative are bounded by $2$ and $32$. Thus the transformed integrands and their first angle derivatives are bounded by $10^5/(\delta^4 V)$. Splitting at $1/2$ gives $\int_0^1 V^{-1}\dd t\le4\log(1+1/(4\varepsilon))$. This proves the asserted estimates with polynomial losses.
+
+One can also bound the time alone directly. With $\alpha_0=\varepsilon w_+^2$ and $\beta_0=D(R-1)/2=\chi(2w-\chi)>0$, one has
+\[
+ \beta_0\,\tau_{\rm pass}\le \log(\alpha_0+\beta_0(R-1))-\log\alpha_0 .
+\]
+Indeed \eqref{mass} gives $N\ge\alpha_0+\beta_0\min(\xi-1,R-\xi)$. Integrate $1/(2\xi N)$ using $\xi\ge1$ and enlarge each half interval to length $R-1$.
+
+The limiting equations for the active variables do not use the passive logs. The passive increments are therefore independent of the initial passive values.
+
+\smallskip\noindent\textit{Perturbation and the return branch.} Compare with the full field. In the first two cases use the variables $W_i,Z,s$ and the passive logs, keeping the sign of $y$ fixed. In the third use $y,Z,s,m,u$ so there is no singularity at $y=0$. In each system the vector field and two derivatives are uniformly bounded in a fixed tube about the limiting passage, since $W_i\ge0$ on it and the other logs change by $O(\mathcal P(1+L))$. In the third case this lower bound on log distance is only needed for $m,u$. The incoming vector on the sphere is obtained by multiplying the unit vector by $\sqrt{1-r^2-B^2}$. The limiting multiple of $(\cos p,\sigma\sin p)$ is $\sqrt{1-e^{-2L}}$ at the first two walls and $1$ at the third. The difference between the two initial vectors, and that of the fields, are bounded in $C^1$ by $C\exp(-T/\mathcal P)$ after increasing $\mathcal P$. The equation for first variations and Gronwall's inequality up to the limiting exit time plus a small constant give a $C^1$ error at most
+\[
+ C\exp(-T/\mathcal P+\mathcal P(1+L)).
+\]
+In this use of Gronwall one first bounds the variation by $Ce^{Ct}$ and then the difference of the variational equations by the field error and the trajectory difference times $Ce^{Ct}$. One applies the estimate up to the first exit from the tube, extending the limiting solution for a short fixed time past its cut. The resulting bound is smaller than the tube radius and excludes such an exit. Transversality transfers the estimates to the return maps by implicit differentiation. The limiting normal velocities at entry and exit have opposite signs and magnitude at least $1/\mathcal P$. The uniform bound on their time derivatives both separates the two endpoints by at least $1/\mathcal P$ and supplies disjoint endpoint intervals of polynomially small length on which their respective strict signs hold with half the margin. The perturbed velocities retain those signs, excluding any immediate recrossing. The exit interval is extended a short distance past the limiting exit. Between these intervals the limiting solution stays separated from the cut by at least $e^{-C L}/\mathcal P$. For the first two walls this follows from the hyperbolic cosine formula, or from convexity of $W_i$. For the third, $\xi'=2\xi N\ge\varepsilon/\mathcal P$ on the whole segment. Therefore $\xi-1,R-\xi$ are each at least $\varepsilon/\mathcal P$ between the endpoint intervals. Formula \eqref{mass} gives $E-\varepsilon\ge\varepsilon^2/\mathcal P$ there and $L-v=\log(E/\varepsilon)/2\ge(E-\varepsilon)/2$. The full-field error is smaller than these margins, also in $v$ since $|\dd v/\dd y|\le1$. Thus the chosen crossings persist. In particular at the third wall $|y|=\operatorname{arcosh}(e^L)$ on each cut, so an $o(1)$ perturbation of the limiting exit point cannot change the exit sheet. The exponential error absorbs also factors $e^{\mathcal P(1+L)}$ from evaluating derivatives at slightly displaced times. All these estimates hold once $\kappa$ is small enough.
+\end{proof}
+
+
+\begin{proposition}[A scale map]\label{block}
+Take a state satisfying the conclusions of Lemma~\ref{regular} at scale $T$ with $h/T\le C$ as in Lemma~\ref{sample}. After a physical time in $[0.8T,1.3T]$ suppose the exact state has $\min W\ge T/\mathcal P$. Use these two states to fix transverse sections at the corresponding constant values of $h$. In the coordinates
+\[
+             (p,q,\log(J/T))
+\]
+on the first section there is a ball of radius at least $\mathcal P^{-1}$ about the initial state, mapped by forward passage to the second section near the given final state. The crossing used is in the free gap containing that state. We need no monotonicity of the exact height inside wall passages. The map in the same line coordinates differs in $C^1$ from the action of a single reflection product $g$ by at most
+\begin{equation}\label{err}
+                    \mathcal P(1+L)/T.
+\end{equation}
+All lines in the ball follow the same ideal word to the second section with the stated polynomial margins, changing the polynomial constants if necessary. The error bound also holds for the differential in the forms \eqref{coframe}, increasing $\mathcal P$. The true travel time is at least $T/2$. The ball is on the sign sheet of the specified input. Its output sheet is constant, obtained by multiplying the input sign by the signs of the ideal outgoing sines at the curvature hits. In particular the map uses the specified final state when applied to the specified initial state.
+\end{proposition}
+
+\begin{proof}
+We detail how the bounds are propagated without iterating a large Lipschitz constant. Use normalized position $Y/T$ and normalized time. The line coordinates refer to these units, so $J$ in the line formulas is replaced by $J/T$. Choose real lifts of the circle maps of the prefix products. For a single step use the next lift composed with the inverse of the preceding lift. Shrink the common ball polynomially so each lifted image has angular diameter below $\pi/4$. The perturbed lifts are chosen close to these reference maps. On all ideal legs the line and section coordinate changes and their first two derivatives are polynomially bounded. Indeed \eqref{line} gives the conversion at fixed height. For intersection with a specified wall level $w_i=\ell$, the height is
+\begin{equation}\label{hit}
+ h=\lambda+\frac{\ell-\lambda w_i(P(q))}{w_i(P(p))}
+\end{equation}
+in the corresponding units. The denominators have polynomial lower bounds by Lemma~\ref{regular}. Polynomial bounds on the Lorentz matrices and their inverses give the same bounds on their line actions and first two derivatives, also on polynomially small neighborhoods. This follows by division by the future time component, bounded below by the reciprocal of the inverse matrix norm up to a constant. Angular formulas are interpreted on the circle. In particular every partial product is controlled directly.
+
+For the comparison, choose an auxiliary final height between $2$ and $3$ above the initial normalized height and separated by a polynomial lower bound from every ideal impact height. Take the midpoint of a longest gap in that unit interval after marking its two endpoints and the impact heights within it. By the count on impacts this gives the required separation, even from impacts outside the interval. End this auxiliary path in the interior: each wall distance is polynomially bounded below there, by the slopes, the flight bounds and the extra continuation to time $4$. For example, a small distance on a decreasing leg would force a hit shortly afterwards unless another wall intervenes while the first is small, contrary to the bounds at impact. The increasing case uses the preceding hit or the starting point. The entire itinerary to that height is stable on a polynomially small ball. Indeed use \eqref{hit} for every prefix, not induction on derivatives. At the two ends of each leg all nonincident walls have a strictly positive polynomial margin. The same holds for the incident wall at the opposite end, since successive hits are distinct, and the initial and final points are interior. The sign of each incident velocity persists. These inequalities and linearity on each leg characterize the itinerary. This proves stability by the uniform polynomial derivative bounds.
+
+\smallskip\noindent\textit{Free gaps and cuts.} Now work between consecutive incoming and outgoing cuts $W_i=L$ in physical coordinates. In each free gap \eqref{free} gives a rapid $C^1$ error compared with straight motion for times $O(T)$. To see this in physical coordinates, angle drift is $O(Te^{-2L})$ and the position error is $O(T^2e^{-2L})$. Use as reference variational equation the single block from angle to position, evaluating its coefficient at the current angle. The propagator of this triangular system on any subinterval has norm $O(1+T)$. In the integral equation the remaining coefficient $O(e^{-2L})$ therefore gives operator norm $O(T(1+T)e^{-2L})$, less than $1/2$. Applied to a reference variation of size $O(1+T)$ this gives error $O(T(1+T)^2 e^{-2L})$. Replacing the varying angle in the reference block by its initial value costs a further $O(T^2 e^{-2L})$ since the block integrates directly. All subsequent fixed power losses, including normalization and differentiation of arrival times, preserve rapid decay. The same estimates with polynomial losses hold up to the next cut by \eqref{hit} and transversality. They extend locally past the cut for implicit differentiation, since allowing distances at least $L-1$ only changes the exponential bound by a fixed factor. More explicitly, on the free interval as long as all distances are at least $L$, the preceding estimates apply. Each wall slope retains its sign, and the next predicted incident wall has negative speed bounded away from zero by $\mathcal P^{-1}$. The other two stay above the cut until the predicted crossing, apart from the wall just left, which increases. Thus the cut is reached within rapid error of its straight arrival time. This includes the initial free leg from the interior section and a gap ending at the auxiliary height, also when there are no hits.
+
+On a passage Lemma~\ref{single} gives the reflected direction up to rapid $C^1$ error. Its normalized incoming and outgoing positions differ by $O(\mathcal P(1+L)/T)$ in $C^1$ on the incoming cut. Reflecting the incoming position itself changes it by $O(L/T)$ with zero derivative on that cut. In particular the derivative of a normalized passive increment with respect to a normalized passive input equals the corresponding unscaled derivative. Its rapid decay in Lemma~\ref{single} is essential. The reflected cut lies slightly outside the chamber, but both it and the exact outgoing cut lie within $O(\mathcal P(1+L)/T)$ of the ideal point of contact. The segment between them stays future timelike with all lower bounds of Lemma~\ref{regular}(3) reduced by at most a factor two. Thus the induced line map is the ideal reflection with error \eqref{err} in $C^1$. The cut maps are locally defined on polynomially small neighborhoods, since other distances are at least $T/\mathcal P$. Entry and exit are taken on the appropriate sign sheets. A change of sign creates no branch ambiguity since the outgoing $|p_1|$ at the third wall has a polynomial lower bound and $s$ keeps its sign in that limiting passage.
+
+\smallskip\noindent\textit{Composition.} Here is an explicit bound for composing the comparisons. Write $G_i$ for the ideal product through step $i$ (including identity steps in free gaps), $F_i$ for the true step, and $A_i=G_iG_{i-1}^{-1}$ for its ideal action. In common initial line coordinates the step becomes
+\[
+ G_i^{-1}F_iG_{i-1},\qquad G_i^{-1}A_iG_{i-1}=\mathrm{Id}.
+\]
+It differs from the identity by at most $\mathcal P(1+L)/T$ in $C^1$. For example, with norms on the indicated local charts the chain rule gives
+\[
+ \|\mathrm D(G_i^{-1} F_i G_{i-1})-\mathrm{Id}\|
+ \le \big(\|\mathrm D^2G_i^{-1}\|\|\mathrm DA_i\|
+       +\|\mathrm DG_i^{-1}\|\big)\,
+       \|F_i-A_i\|_{C^1}\|\mathrm DG_{i-1}\|.
+\]
+Here the derivative norms are suprema, extending the chart of $G_i^{-1}$ over the short segment between the two step images. The first- and second-derivative bounds for products are independent of their lengths. In the $(p,q,\log(J/T))$ chart the derivative of an individual ideal step is even universally bounded. For a curvature reflection $1/3\le d_3\le3$ on the whole circle and $d_3'$ is bounded. The other steps have constant time factor. To choose a common ball, retain half the polynomial lower bounds on all wall slopes and $|p_1|$ on every leg, on nonincident distances at hits and on the separations of successive impact heights. Include also the interior wall distances at the first and auxiliary heights, and at the terminal height once it has been located. Retain the timelike and line-coordinate margins in Lemma~\ref{regular}(3) at every endpoint. Along a leg $J,\lambda,C(p,q)$ are constant, and $h-\lambda$ and the negative Lorentz square increase. Equations \eqref{line}, \eqref{lorentz} and \eqref{hit} give polynomial derivative bounds for all the listed functions in the initial line chart. Taking the smallest retained margin divided by twice a common upper bound for these derivatives still gives polynomial radius. The same choice, reduced by polynomial factors if necessary, keeps the inverse charts defined and includes the rapid shifts of the free cuts and the passage errors. All steps are defined when the common initial coordinates stay in a ball of radius $1/\mathcal P$ with the strict itinerary margins above. Indeed a line near the ideal one intersects the indicated outgoing or incoming section by \eqref{hit}, with the same sign of the normal velocity. The preceding one-step estimates use only these margins. With $k\le\mathcal P$ steps and individual error $e$, require $ke$ below both $1/2$ and half the ball radius. From the half ball, after $j\le k$ steps the displacement is at most $je$ and the derivative differs from the identity by at most $2je$. Indeed the displacement bound keeps the next input inside the common ball, and the current derivative $V$ then has norm at most $2$ by induction. For the next derivative $U$, $\|UV-V\|\le e\|V\|\le2e$. This proves both estimates without multiplying the polynomial bounds on the ideal changes of chart. Returning to the original coordinates costs only another polynomial factor. Indeed if $U$ is the composition in initial coordinates, then
+\[
+ \mathrm D(G_j\circ U)-\mathrm DG_j
+ =\mathrm DG_j(U)(\mathrm DU-\mathrm{Id})+
+      \mathrm DG_j(U)-\mathrm DG_j,
+\]
+and the last difference is bounded by the second derivative of $G_j$ times the displacement. This proves \eqref{err} for each completed step.
+
+Heights of individual cuts differ by $O(\mathcal P(1+L)/T)$ from the corresponding ideal hit heights. During a passage both normalized position displacement and normalized elapsed time are $O(\mathcal P(1+L)/T)$ at every intermediate time. This follows by multiplying the duration bound by the uniform bounds for $m',u',v'$ in \eqref{smooth}. In free gaps the normalized height speed is $1$ up to rapid errors. Summing over the completed auxiliary itinerary, including the passages, shows that at every time up to its terminal crossing the difference between normalized elapsed time and normalized height gain is $O(\mathcal P(1+L)/T)$. In particular the terminal elapsed time exceeds $1.4$ in normalized units. It follows that, up to normalized time $1.4$, the exact position is within $O(\mathcal P(1+L)/T)$ of the ideal position at the same time. This uses bounded speed of the continuous, piecewise linear ideal path and does not compare the two angles during a passage. The exact height differs from the initial height plus elapsed time by the same normalized bound. Thus the specified final state lies in a free gap, a polynomial distance from the ideal hits in normalized units. Its section is transverse since there $h'=1+O(e^{-2L})$. Repeat the construction ending in this gap at that height, shrinking the initial radius polynomially if needed. In this repetition keep half the separation of the terminal height from each impact height throughout the reduced ball. The conjugated induction holds for every point of the half ball. Thus its entire passage intervals stay below the terminal height before the last free leg, by the intermediate displacement bound. On this leg the height is strictly increasing. The normalized travel time at every input is the common normalized height difference up to $O(\mathcal P(1+L)/T)$, at least $0.8-o(1)>1/2$. For the coframe estimate let $M(\xi)$ take ordinary coordinate differentials to \eqref{coframe}. At $\xi$, for full and ideal maps $F,g$, the difference in coframes is
+\[
+ \big(M(F)\,[\mathrm DF-\mathrm Dg]+[M(F)-M(g)]\,\mathrm Dg\big)M(\xi)^{-1}.
+\]
+The segment between the two images has $C(p,q)\ge1/\mathcal P$, so $M,M^{-1},\mathrm DM$ have polynomial bounds there and at the input. This controls both terms.
+
+All smallness requirements above have the form $\mathcal P(1+L)^b/T\ll1$ for finitely many fixed exponents, or follow from these and rapid decay. Choosing $\kappa$ smaller if necessary makes them simultaneous, with the final bound \eqref{err} at most $T^{-1/2}$.
+\end{proof}
+

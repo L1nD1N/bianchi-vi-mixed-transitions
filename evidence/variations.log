@@ -1,0 +1,16 @@
+flip     128   error 0.01254809   T*error 1.6061555   flux 8.52e-13
+flip     512   error 0.0031313354   T*error 1.6032437   flux 4.61e-12
+flip    2048   error 0.0007824791   T*error 1.6025172   flux 1.43e-11
+frame    128   error 0.043298928   T*error 5.5422628   flux 1.6e-12
+frame    512   error 0.010866912   T*error 5.5638592   flux 1.33e-11
+frame   2048   error 0.0027193771   T*error 5.5692842   flux 2.93e-11
+all      128   error 0.023941456   T*error 3.0645064   flux 8.93e-13
+all      512   error 0.0059671742   T*error 3.0551932   flux 3.21e-12
+all     2048   error 0.0014906609   T*error 3.0528735   flux 1.35e-11
+same     128   error 0.13939153   T*error 17.842115   flux 2.93e-13
+same     512   error 0.034957551   T*error 17.898266   flux 1e-12
+same    2048   error 0.008746193   T*error 17.912203   flux 8.81e-12
+long     128   error 0.23089992   T*error 29.55519   flux 4.63e-12
+long     512   error 0.057834194   T*error 29.611107   flux 4.91e-12
+long    2048   error 0.014465391   T*error 29.62512   flux 2.91e-11
+All sampled errors decrease on this scale list.

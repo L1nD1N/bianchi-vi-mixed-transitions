@@ -1,0 +1,96 @@
+\clearpage
+\section{Formal proof of the topological result}\label{formal}
+
+The Lean proof establishes Theorem~\ref{main} and the failure of the residual inclusion. We describe its route separately because the choice of times and the treatment of errors differ from Sections~\ref{volume}--\ref{aim}. In particular a derivative at a common elapsed time can be controlled without differentiating an outgoing return time through a change of sign.
+
+\subsection{Statement and choice of actual orbits}
+
+\paragraph{The quantifiers.}
+The formal chart is $(z/a,b/a,n/a,r/a)$ with strictly positive last coordinate. The map \texttt{positiveChart} is a homeomorphism onto $M$. The relation \texttt{LUOrbit} requires the constraints, the six differential equations and the derivative of the reconstructed second shear. The theorem \texttt{solution\_iff} identifies each such solution from the given chart point with the orbit used in \texttt{Bianchi32.main}. The latter theorem states all the conclusions of Theorem~\ref{main}, including the simultaneous restrictions at a single time for each $N$. The remaining issue is to establish two sufficient conditions, called \texttt{Sampling} and \texttt{Continuation}, on the actual flow. Both are proved with no analytic premises.
+
+\paragraph{Selection before variation.}
+Fix a nonempty open set $O\subset M$. The theorem \texttt{Occ.exists\_window} gives a compact set $D\subset O$ with $0<\mu(D)<\infty$ and a constant $C\ge1$ such that, writing $F=m+2l$,
+\[
+  F(0)\le C,\qquad t\le C+F(t),\qquad 1+I(t)\le C e^{S(t)}
+  \quad(t\ge0).
+\]
+Here $I$ is the support quantity of Section~\ref{volume}. The first two inequalities exclude returns to $D$ at lags greater than $2C$. Thus translates spaced by $3C$ are disjoint. The weighted Jacobian, estimates of the volumes of sublevel sets and a sum over this grid yield the following choice. For a sufficiently large scale $T$ and a tolerance $0<z_*\le1$ with $z_*^5 T\ge1$, one can choose $s\in[T,11T/10]$ so that, outside a set of $\mu$-measure at most $C' z_*$ in $D$,
+\[
+   F(s)\le8T,\qquad 1+I(s)\ge z_*^2T,\qquad
+   \min(m,u,v)(s)\ge z_*^5T.
+\]
+The selection also permits a prescribed small exclusion in the rescaled signed chart. At the final scale this gives a compact set of centers avoiding the countable exceptional set of backward directions. A separate estimate for actual hits charges near coincidences and weak incidence during a block. This estimate precedes any bound on the number of passages along a retained orbit.
+
+For clarity the parameters of \texttt{Quant.exists\_ladder} can be written
+\[
+ c=2^{1/10000},\quad X_i=Xc^{\min(i,K-i)},\quad
+ L_i=Y_*c^i,\quad T_i=L_i^{10000}=2^i T_0 ,
+ \qquad 0\le i\le K .
+\]
+The constants $Y_*\ge X\ge10^{60}$ are chosen before $K$. With $z_*=1/X_i$ the sum of all the discarded measures is bounded by $2C''/(X(1-1/c))<\mu(D)$. This gives one datum passing all tests for a fixed finite $K$ by \texttt{Occ.select}. The selected times may differ in relative position between scales. No independence or common random time is used. The chosen datum may also depend on $K$.
+
+\subsection{Transport through a finite string of passages}
+
+\paragraph{Exact derivatives.}
+Write $Y$ in wall coordinates and let $P$ be the height-one null direction associated to the state. For a curve of states write $U=\partial Y$ and $\partial P=\alpha\,\mathcal R P$, where $\mathcal R P$ is $\sqrt3$ times the angular derivative of $P$. The form $g$ used in the code is $-\ang{\cdot}{\cdot}$ in these coordinates. For $J=g(Y,P)>0$ set
+\begin{align*}
+ k&=\frac{g(Y,Y)}{2J},&
+ \eta&=\frac{g(U,P)}{J},\\
+ b_*&=\frac{\eta g(Y,\mathcal R P)-g(U,\mathcal R P)}{3},&
+ \beta&=\frac{b_*-k\alpha}{J}.
+\end{align*}
+The decomposition $U=\eta Y+b_*\mathcal R P+\theta P$ separates the component along the line. An ideal flight, even with variable duration, preserves $J,\alpha,\eta,\beta$. A reflection with outgoing height factor $d\in[1/3,1]$ sends these four quantities to
+\[
+  (J/d,-\alpha/d,\eta,-d\beta).
+\]
+In particular $|\alpha|/J$ is unchanged by both maps. This identity allows estimates over a long sequence of maps without multiplying a fixed loss at every reflection.
+
+\paragraph{Finite-time comparison.}
+In block $i$ suppress the index on $L_i,T_i,X_i$. The incoming section of the active wall is at logarithmic level $L$. Separation and incidence are imposed on the central solution at scales $T/X^6$ and $1/X^6$. After the incoming section the whole family evolves for the same elapsed time $L^{17}$. The comparison for this step uses the full field, including the two passive terms. The incoming time and the next free section may vary with the parameter. Their derivatives are controlled on the free flights.
+
+More precisely, the estimates \texttt{FreeJet} and \texttt{ScatterJet} bound the componentwise errors with respect to the corresponding ideal maps on $(Y,P,U,\partial P)$ by
+\[
+ L^{400},\qquad L^{400}/T,\qquad
+ L^{400}|\alpha|,\qquad L^{400}|\alpha|/T ,
+\]
+where $\alpha$ is the incoming angular coefficient and the current support and tangent bounds are assumed. To apply the estimates, the section equation bounds the coefficient $\theta$ in the decomposition of $U$. The estimates are then converted into inequalities for $J,|\alpha|$ and $B_*=\max(|\eta|,|\beta|)$. With $\varepsilon_i=L_i^{2000}/T_i$, at each step there is a gain $d_*\ge1$ such that
+\begin{align*}
+ |J_{\rm out}-d_*J|&\le \varepsilon_i J,&
+ \big||\alpha_{\rm out}|-d_*|\alpha|\big|&\le \varepsilon_i|\alpha|,\\
+ B_{*,{\rm out}}&\le B_*+\varepsilon_i|\alpha| .
+\end{align*}
+The passage comparison thus never requires the true velocity to remain on an ideal sign sheet throughout the interaction.
+
+\paragraph{Uniform interval.}
+At a given initial parameter value let $D_* = |\alpha_0|/J_0$. Write $\sigma_i=(3/4)^i$ and $\xi_i=(1-\sigma_i)/8$. The estimates transported to the sampling sections by \texttt{Quant.run\_series} include
+\[
+ (1-\xi_i)D_* J_i\le|\alpha_i|\le(1+\xi_i)D_* J_i,\qquad
+ B_{*,i}\le \min\{\xi_i|\alpha_i|,D_*T_i\sigma_i\}.
+\]
+Within the block, each step costs at most $2000\varepsilon_i$ in the relative allowance. The total cost for up to $X_i^8$ steps is at most $\sigma_i/32=\xi_{i+1}-\xi_i$. The separation estimates bound the actual number of steps within this allowance. The bounds on the tangents in turn keep the whole curve in the neighborhoods where the next estimates apply.
+
+The parameter interval is $[-r_*,r_*]$ with $r_*=\delta/T_K$. Its domain is fixed at the start of the construction for that $K$. In particular
+\[
+ X_i^{10000} T_i\le X^{10000}T_K
+\]
+because $i+\min(i,K-i)\le K$. A single $\delta>0$ chosen using the initial neighborhood and the compact terminal charts suffices for all $K$. Let $\rho_*>0$ denote a common terminal chart margin, with $J_K>\rho_*T_K$. In the terminal coordinates $(p,q,\lambda/T_K)$ the proof gives, for $\lambda_*=\lambda/T_K$,
+\begin{align*}
+ 2R &\le r_*|\partial p|,\qquad R=\frac{\delta\rho_*}{8000T_0},\\
+ \max(|\partial q|,|\partial\lambda_*|)
+   &\le (1+600/\rho_*)\sigma_K|\partial p|.
+\end{align*}
+The nonvanishing derivative has constant sign by the intermediate value property of derivatives. Reversing the interval if necessary gives an increasing angle. The mean value theorem gives coverage on both sides of the central angle. Inverting the angle and taking a convergent subsequence of centers yields a pencil on an interval of fixed positive width.
+
+\subsection{Closing both premises}
+
+\paragraph{Finite arcs.}
+The original sufficient condition \texttt{Sampling} allows a probability law for each terminal index and auxiliary bounds on the tangents. The argument above has already removed all exceptional outcomes in the four-dimensional data space. The stronger deterministic conclusion \texttt{Transport.direct\_arcs} gives an arc for every $K>0$, with common constants and compact set of admissible centers. Consequently \texttt{Transport.sampling} can use a point mass and empty deletion sets. The auxiliary sequences of \texttt{QuantArc} encode the terminal bounds with a prescribed final angular speed. Only that speed is identified with a derivative. The intermediate entries of these comparison sequences have no dynamical interpretation. The actual selection and propagation are those of \texttt{Occ.select} and \texttt{Quant.run\_series} above.
+
+\paragraph{Continuation of the pencil.}
+The statement \texttt{Chamber.aiming} constructs a countable exceptional set independent of the starting open set. For any admissible center and positive angular width, it gives aiming data for all sufficiently large translates. The reduction of a path uses integer matrices and descent to obtain finite crossings. One first fixes the translate, then a smaller angular interval and a positive offset before the first of the two predicted arrivals. For each limiting direction the resulting interior path has a finite comparison with the exact flow. Compactness upgrades convergence along convergent sequences of angles to uniform control on the closed interval. This argument requires neither a common infinite itinerary nor a convergence rate in the definition of the pencil.
+
+The theorem \texttt{Flight.approximable} now produces a continuous family of exact late states with the two required positions and slopes, at an arbitrarily large common scale. This proves \texttt{Transport.continuation}. The first-cut arguments of Section~\ref{aim} then apply to the constrained system. In particular the proof of simultaneous activation never continues an ideal trajectory through the corner.
+
+\paragraph{Original state space.}
+Lean also checks the product description of $\mathcal S$ in Section~1 and proves its closedness. The positive chart maps continuously and openly into the constrained states with $a>0$, $r\ge0$. Every residual subset of this larger space pulls back to a residual set of the chart. The theorem \texttt{source\_witness} obtains an actual solution from such data and a past limit point in $\mathcal T_{R_1N_-}$ with $|rn|\ge1/16$ outside $\mathcal S$. It therefore rules out containment even for the closed union of limit sets, as expressed in \texttt{source\_refutation}. This argument does not assert recurrence on the face $r=0$ itself.
+
