@@ -10,9 +10,7 @@ L1nD1N and OpenAI Codex (AI co-author) · [Contributions and provenance](CONTRIB
 We study the **Baire** reading of [Lappicy and Uggla, Conjecture 3.2, version 3](https://arxiv.org/pdf/2410.10375v3#page=24). Let $M$ be the open four-dimensional data manifold of normalized expanding vacuum solutions with $A>0$, $R_1>0$. Equip $M$ with its usual topology. Time increases toward the past singularity. For each integer $N\ge0$, let
 
 ```math
-\mathcal{U}_N = \left\lbrace d \in M \mid \exists \tau > N,\quad
-|R_1 N_-|(\Phi_\tau d)>1/16,\quad
-(A^2+R_3^2)(\Phi_\tau d)<e^{-N} \right\rbrace.
+\mathcal{U}_N = \lbrace d \in M \mid \exists \tau > N,\quad |R_1 N_-|(\Phi_\tau d)>1/16,\quad (A^2+R_3^2)(\Phi_\tau d)<e^{-N} \rbrace.
 ```
 
 **Theorem 1 is proved in Lean.** Every $\mathcal U_N$ is open and dense. On their dense $G_\delta$ intersection the same datum visits all the prescribed neighborhoods. Each such datum has a past limit point with $A=R_3=0$ and $|R_1N_-|\ge1/16$. This is a mixed curvature and frame transition. Any set on which all the past limit sets satisfy the single-transition inclusion is meagre.
