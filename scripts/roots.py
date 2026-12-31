@@ -13,7 +13,9 @@ for f in sorted((base/'Proof'/'Bianchi32').glob('*.lean')):
         elif m := re.match(r"^(?:@\[.*\] )?(?:lemma|theorem) ([\w'.]+)",line):
             names.append('.'.join([*stack, m[1]]))
     assert not stack, f
-for required in ("main", "source_witness", "source_refutation", "baire_refutation", "mixed_for_equations", "residual_mixed", "Transport.main_of_estimates",
+for required in ("main", "measure_equations", "measure_inclusion", "source_measure", "mixed_null",
+                 "late_intersection_null", "repeats_null", "category_measure_split",
+                 "source_witness", "source_refutation", "baire_refutation", "mixed_for_equations", "residual_mixed", "Transport.main_of_estimates",
                  "Transport.continuation", "Transport.sampling", "Transport.direct_arcs"):
     assert "Bianchi32." + required in names, required
 names += ['BianchiAttractor.equations_match','BianchiAttractor.ratio_chart','BianchiAttractor.lu_chart']

@@ -29,6 +29,22 @@ def trace(entry):
 
 paths = trace("Bianchi32.main")
 source_paths = trace("Bianchi32.source_refutation")
+measure_paths = trace("Bianchi32.source_measure")
+solution_paths = trace("Bianchi32.measure_equations")
+split_paths = trace("Bianchi32.category_measure_split")
+for name in ("source_refutation", "source_measure"):
+    if "Bianchi32."+name not in edges["Bianchi32.category_measure_split"]:
+        raise RuntimeError(f"Missing comparison branch: {name}")
+for dep in ("BianchiAttractor.basin_full", "BianchiAttractor.sector_membership",
+            "Bianchi32.Occ.grid_bound", "Bianchi32.Occ.band_bound",
+            "Bianchi32.Occ.band_events", "Bianchi32.Occ.pair_grid_ae",
+            "Bianchi32.Occ.separated_window", "Bianchi32.Occ.separated_compact",
+            "Bianchi32.Occ.separated_ae", "Bianchi32.Occ.no_pair_limit",
+            "Bianchi32.Occ.single_limits", "Bianchi32.solution_iff"):
+    if dep not in measure_paths or dep not in solution_paths:
+        raise RuntimeError(f"Unreached measure input: {dep}")
+if "Bianchi32.singles_closed" not in measure_paths:
+    raise RuntimeError("Missing closed-target argument")
 for dep in ("source_witness", "initial_continuous", "initial_open", "mixed_for_equations",
             "Transport.sampling", "Transport.continuation", "Transport.direct_arcs",
             "Chamber.aiming", "Occ.select", "Flight.approximable", "synchronize"):
@@ -51,10 +67,13 @@ missing = expected.difference(paths)
 if missing:
     raise RuntimeError(f"Unreached project references: {missing}")
 rows = ["audited_root\tproject_edges_from_main\tpath_from_main"
-        "\tproject_edges_from_source_refutation\tpath_from_source_refutation"]
+        "\tproject_edges_from_source_refutation\tpath_from_source_refutation"
+        "\tproject_edges_from_source_measure\tpath_from_source_measure"
+        "\tproject_edges_from_measure_equations\tpath_from_measure_equations"
+        "\tproject_edges_from_category_measure_split\tpath_from_category_measure_split"]
 for root in roots:
     row = [root]
-    for visits in (paths,source_paths):
+    for visits in (paths,source_paths,measure_paths,solution_paths,split_paths):
         if root in visits:
             path = visits[root]
             row += [str(len(path)-1)," -> ".join(path)]
@@ -66,3 +85,8 @@ print("Audited roots reached from Bianchi32.main along project references:",
       len(set(roots).intersection(paths)), "of", len(roots))
 print("Audited roots reached from Bianchi32.source_refutation along project references:",
       len(set(roots).intersection(source_paths)), "of", len(roots))
+
+for label, visits in (("source_measure",measure_paths), ("measure_equations",solution_paths),
+                      ("category_measure_split",split_paths)):
+    print(f"Audited roots reached from Bianchi32.{label} along project references:",
+          len(set(roots).intersection(visits)), "of", len(roots))

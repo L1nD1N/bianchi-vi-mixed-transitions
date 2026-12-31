@@ -1,44 +1,44 @@
 {
   "builds": [
     {
-      "start_utc": "2026-12-30T18:16:03.325749+00:00",
+      "start_utc": "2026-12-31T15:16:28.739256+00:00",
       "threads": 2,
       "project_build_initially_absent": false,
       "command": "lake --no-ansi build Bianchi32",
       "exit": 0,
-      "end_utc": "2026-12-30T18:16:22.007910+00:00"
+      "end_utc": "2026-12-31T15:17:15.993820+00:00"
     },
     {
-      "start_utc": "2026-12-30T18:14:32.833652+00:00",
-      "threads": 3,
+      "start_utc": "2026-12-31T15:06:53.150734+00:00",
+      "threads": 4,
       "project_build_initially_absent": true,
       "command": "lake --no-ansi build Bianchi32",
       "exit": 0,
-      "end_utc": "2026-12-30T18:23:03.761629+00:00"
+      "end_utc": "2026-12-31T15:17:00.150018+00:00"
     }
   ],
-  "same_checked_source_files": 221,
-  "same_audited_roots": 1599,
+  "same_checked_source_files": 226,
+  "same_audited_roots": 1619,
   "identical_export": {
-    "bytes": 445515313,
-    "sha256": "6c89f1a53abc0c9acfb96936fe57d190c18acbad63e1206b930a29ac12644ce9",
-    "entry_points": 76,
-    "theorem_records_verified": 1599
+    "bytes": 446616776,
+    "sha256": "b4876830165ee14fb76d0c84d37876bba0440f92beedc006aca80df9a6f31cb3",
+    "entry_points": 77,
+    "theorem_records_verified": 1619
   },
   "same_output_files": {
-    "axioms.log": "2dc96576437275b6786bb17ff773448843b354c933df916a596e768fea9f79a0",
-    "contract.log": "44422a2d7e1610c461b4c509e0554b2ba67b94bb7ff68ae34c52fb5d68c9dd7c",
+    "axioms.log": "2a03e0cafacbcb9565d6215039e506d8400356773930e424b9dca23a5119b52c",
+    "contract.log": "24e3eff20ce3d04feeb1b81945a40c4d1b6fd02bc3aa4c78bbb3919a57344153",
     "version.log": "e4cf4bdb1b3f0e23893e26fe7858c82292ade6b9466e70a80dd4e994436d1407",
     "nanoda.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "replay.log": "920cd97c0c8fe932139ac5d7ea66bd3d309c84d4a66abe732493b151ca5f033d",
-    "roots.tsv": "1b29552b3b8147fd20f66d04fd650f047b4237ab531b17b39bedda11ad594320",
-    "proof-paths.tsv": "067612e70513ca10b3414ab57b8924d36c0444f3e89929ba6620ff7d4b8610c3",
-    "direct-uses.tsv": "4f26030be5e49f6e5b18d25159f4781c19cebe4631b6ae93c571831954fbdbe8",
-    "modules.dot": "f13d5f6eb4c94a4aacfad4a75df47428602758e3ffb4fe00802ec863804f6c1b",
+    "replay.log": "e2923703876966a0238a49380fe1c446e3f9faec3d3da346b0ec575b6072315b",
+    "roots.tsv": "ed982773fa59c9f0ada3a9d0449c28d34b1ab20b4b0ef29aa87a175f0dfc695f",
+    "proof-paths.tsv": "febd6bf2f691c9f5d08d66893be57a0dd831c886cfd8f9b15b8d3d8e7666d13a",
+    "direct-uses.tsv": "3a1438944f317327e417a22eb1a7bc819e81bfde2ba5d9295b86494c4da9597c",
+    "modules.dot": "5943794a6230232ef18e3bbef653916284e18fe50b2a6ddb217bbb7bcb594045",
     "control.json": "b0faf035aba0588164763a7911e136a9dda393ec53028880d16b257c31eedd09",
     "pins.json": "7f853bad270e42318f48d572f90a4c9d184770fb7560fbfa63fb41c73eb93ee9"
   },
-  "clean_build_log_sha256": "f3dc1a8a8cb218f59d7521b15bb302839e241d578dfbcc18aaf64997d63c9bc7",
+  "clean_build_log_sha256": "b841ef67ce7230539a344fc605b06488565285cd708ed3f3ac329ced1ccd0e15",
   "dependency_cache_shared": true,
   "upstream_revision": "6087fc62bea159f9edbf8964e80244e7ca8a9672",
   "byte_identical_upstream_inputs": {

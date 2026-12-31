@@ -7,6 +7,7 @@ digraph project {
   "Bianchi32" -> "Bianchi32.Composition"
   "Bianchi32" -> "Bianchi32.Duration"
   "Bianchi32" -> "Bianchi32.ReflectionError"
+  "Bianchi32" -> "Bianchi32.Measure"
   "BianchiAttractor" [label="BianchiAttractor"]
   "BianchiAttractor" -> "BianchiAttractor.Conjecture"
   "Bianchi32.Activation" [label="Activation"]
@@ -209,6 +210,19 @@ digraph project {
   "Bianchi32.Main" [label="Main"]
   "Bianchi32.Main" -> "Bianchi32.Sampling"
   "Bianchi32.Main" -> "Bianchi32.Continuation"
+  "Bianchi32.Measure" [label="Measure"]
+  "Bianchi32.Measure" -> "Bianchi32.MeasureLimits"
+  "Bianchi32.MeasureBands" [label="MeasureBands"]
+  "Bianchi32.MeasureBands" -> "Bianchi32.OccGrid"
+  "Bianchi32.MeasureBands" -> "Bianchi32.OccCuspAngle"
+  "Bianchi32.MeasureEvents" [label="MeasureEvents"]
+  "Bianchi32.MeasureEvents" -> "Bianchi32.MeasureBands"
+  "Bianchi32.MeasureLimits" [label="MeasureLimits"]
+  "Bianchi32.MeasureLimits" -> "Bianchi32.MeasureSeparation"
+  "Bianchi32.MeasureLimits" -> "Bianchi32.Statement"
+  "Bianchi32.MeasureLimits" -> "Bianchi32.Activation"
+  "Bianchi32.MeasureSeparation" [label="MeasureSeparation"]
+  "Bianchi32.MeasureSeparation" -> "Bianchi32.MeasureEvents"
   "Bianchi32.OccBoxes" [label="OccBoxes"]
   "Bianchi32.OccBoxes" -> "Bianchi32.OccClock"
   "Bianchi32.OccBoxes" -> "Bianchi32.LogVol"

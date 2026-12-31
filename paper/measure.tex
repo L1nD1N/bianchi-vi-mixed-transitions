@@ -1,0 +1,93 @@
+\subsection{Single transitions for almost every initial datum}\label{measure}
+
+\begin{corollary}\label{null}
+There is a measurable set $G\subset M$ of full smooth volume such that
+for every $d\in G$,
+\begin{equation}\label{vanish}
+ a,\qquad rb,\qquad rn,\qquad bn
+ \quad\longrightarrow\quad 0
+ \qquad(\tau\to+\infty)
+\end{equation}
+along the solution from $d$. In particular $\mathcal A(G)\subseteq\mathcal S$.
+The dense $G_\delta$ set $\mathcal G$ of Theorem~\ref{main} has volume zero.
+For each $\epsilon>0$, the set on which $|rn|>\epsilon$ at arbitrarily
+late times also has volume zero.
+\end{corollary}
+
+\begin{proof}
+We first exclude repeated visits to two bounded logarithmic coordinates
+when one of them is $m$. For $L\ge1$ put
+\[
+ P_L=\{m\le L,\ \min(u,v)\le L\},\qquad
+ K_L=32\sqrt3\,\pi L(L+1).
+\]
+For $R\ge1$ we have
+\begin{equation}\label{bandvolume}
+ \mu\bigl(P_L\cap\{1+I\le R\}\bigr)\le K_L R.
+\end{equation}
+Indeed $u,v\le l\le3I$ and $|y|\le v+1$. In $(m,u,y)$ the box lengths
+are at most $(L,L,8R)$ for $u\le L$ and $(L,3R,2(L+1))$ for $v\le L$.
+The angle ranges over an interval of length $2\pi$.
+Lemma~\ref{jac} gives \eqref{bandvolume} on adding the two bounds.
+
+Write $F=m+2l$. Up to a null set, $M$ is covered by countably many
+compact sets $D$, each with a constant $C\ge1$ such that
+\begin{equation}\label{uniformwindow}
+ F(0)\le C,\qquad t\le C+F(t),\qquad 1+I(t)\le C e^{S(t)}
+ \quad(t\ge0).
+\end{equation}
+In fact \eqref{clock} and Proposition~\ref{support} give
+$F(t)\ge 2t-3C_d-9\log(2+t)$. Taking integer bounds on a compact
+exhaustion gives the asserted cover, since the non-strict inequalities
+in \eqref{uniformwindow} define closed sets. We may discard null members
+of this cover.
+
+Fix $D$ and take $t_i=3Ci$ for $i=0,1,\ldots$. The sets $\Phi_{t_i}D$
+are pairwise disjoint. An overlap would give a return from $D$ to $D$
+after a time at least $3C$, whereas \eqref{uniformwindow} bounds each
+such return time by $2C$. Let $E_i(R)$ consist of those $d\in D$ for which
+$\Phi_{t_i}d\in P_L$ and $R\le1+I(t_i)\le2R$. On $E_i(R)$ the Jacobian
+of $\Phi_{t_i}$ is at least $(R/C)^2$. The disjoint images lie in the
+set of \eqref{bandvolume} with cutoff $2R$. Thus
+\begin{equation}\label{shell}
+ \mu\biggl(\bigcup_i E_i(R)\biggr)
+ \le \sum_i\mu(E_i(R))
+ \le \frac{2C^2K_L}{R}.
+\end{equation}
+The estimate holds first for every finite set of indices, then for all
+indices by monotone convergence.
+
+Sum \eqref{shell} over $R=2^k$, $k\ge0$. By the first Borel--Cantelli
+lemma almost every datum in $D$ meets only finitely many of these shells
+at grid times in $P_L$. On such a visit,
+$t_i\le C+F(t_i)\le C+L+6I(t_i)$. A bounded collection of shells can
+therefore account for only finitely many grid times. Taking all positive
+integer $L$ gives one full-measure set in $D$.
+
+To pass to continuous time, \eqref{compact} and \eqref{smooth} give
+$|m'|,|u'|,|v'|\le12$. If the orbit visits $P_L$ at $t\ge0$, it visits
+$P_{L+36C}$ at the preceding grid time. Rounding this enlarged cutoff
+up to an integer proves eventual avoidance of every $P_L$ in continuous
+time. The countable cover gives this assertion almost everywhere on $M$.
+
+Intersect this set with the full-measure set of \cite{previous} on which
+every past limit lies in the type I or type II boundary. The earlier
+result applies to the same equations in the ratio chart. In this chart
+$\mu$ has positive smooth density $a^2/(r/a)$ with respect to Lebesgue
+measure on the positive half-space. The boundary conclusion gives
+$a=bn=0$ at every past limit. A limit with $r>0$ and $b\ne0$ would keep
+$m$ and $u$ bounded along a sequence tending to infinity because
+$b^2\le e^{-2u}$. A limit with $r>0$ and $n\ne0$ would instead keep
+$m$ and $v$ bounded, since $n^2=s^2e^{-2v}\le e^{-2v}$.
+Both alternatives contradict eventual avoidance.
+
+All past limits thus belong to $\mathcal S$. Compactness of $\mathcal X$
+and continuity of the four observables imply \eqref{vanish}. Removing a
+measurable null superset of the exceptional data gives $G$. Closedness
+of $\mathcal S$ gives the assertion about the closed union. The two
+nullity statements follow from $rn\to0$.
+\end{proof}
+
+The same full-volume conclusion holds on $a>0$, $r\ge0$ for the
+four-dimensional ratio measure, since $r/a=0$ is a null hyperplane.
+This gives no intrinsic measure assertion on that hyperplane.

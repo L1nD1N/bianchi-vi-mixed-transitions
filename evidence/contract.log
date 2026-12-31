@@ -24,3 +24,21 @@ Bianchi32.positiveChart : Data ≃ₜ { q // allowed q ∧ 0 < q 5 ∧ 0 < q 2 }
 Bianchi32.solution_iff (y : Vec) (g : ℝ → State) : g 0 = stateOf y ∧ LUOrbit g ↔ g = orbit y
 Bianchi32.singles_exact : singles = {q | q ∈ space ∧ 0 ≤ q 2 ∧ q 5 = 0 ∧ q 2 * q 3 = 0 ∧ q 2 * q 4 = 0 ∧ q 3 * q 4 = 0}
 Bianchi32.singles_closed : IsClosed singles
+Bianchi32.measure_equations :
+  ∀ᵐ (x : Vec),
+    x ∈ luData →
+      (∃! g, g 0 = stateOf x ∧ LUOrbit g) ∧
+        ∀ (g : ℝ → State), g 0 = stateOf x → LUOrbit g → Vanishes g ∧ omegaSet g ⊆ singles
+Bianchi32.measure_inclusion :
+  ∃ G,
+    MeasurableSet G ∧
+      G ⊆ positiveData ∧
+        volume (luData \ G) = 0 ∧ (∀ x ∈ G, Vanishes (orbit x)) ∧ closure (⋃ x ∈ G, omegaSet (orbit x)) ⊆ singles
+Bianchi32.source_measure :
+  ∃ H, volume {x | x ∈ luData ∧ stateOf x ∉ Subtype.val '' H} = 0 ∧ closure (limitsFrom H) ⊆ singles
+Bianchi32.category_measure_split :
+  (¬∃ H ∈ residual InitialState, closure (limitsFrom H) ⊆ singles) ∧
+    ∃ H, volume {x | x ∈ luData ∧ stateOf x ∉ Subtype.val '' H} = 0 ∧ closure (limitsFrom H) ⊆ singles
+Bianchi32.mixed_null : volume (Subtype.val '' {d | ∃ q ∈ omegaSet (orbit ↑d), q ∈ mixedR1N ∧ 1 / 16 ≤ strength q}) = 0
+Bianchi32.late_intersection_null : volume (Subtype.val '' ⋂ N, Bianchi32.near N) = 0
+Bianchi32.repeats_null {ε : ℝ} (he : 0 < ε) : volume (Subtype.val '' repeats ε) = 0

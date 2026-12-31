@@ -74,3 +74,44 @@ example : IsClosed (kasnerCircle ∪ frameR1 ∪ frameR3 ∪ curvatureN) :=
 #check Bianchi32.singles_exact
 #check Bianchi32.singles_closed
 
+/- Measure statements use Lebesgue volume in the four ratio coordinates.
+   The right-hand sides expand the sign convention and all four limits. -/
+open MeasureTheory
+
+def fourLimits (g : ℝ → Fin 6 → ℝ) : Prop :=
+  Tendsto (fun t => g t 5) atTop (𝓝 0) ∧
+  Tendsto (fun t => g t 2 * g t 3) atTop (𝓝 0) ∧
+  Tendsto (fun t => g t 2 * g t 4) atTop (𝓝 0) ∧
+  Tendsto (fun t => g t 3 * g t 4) atTop (𝓝 0)
+
+example : ∀ᵐ y : Fin 4 → ℝ ∂volume, 0 ≤ y 3 →
+    (∃! g : ℝ → State, g 0 = stateOf y ∧ LUOrbit g) ∧
+    ∀ g : ℝ → State, g 0 = stateOf y → LUOrbit g →
+      fourLimits g ∧ {q | MapClusterPt q atTop g} ⊆
+        kasnerCircle ∪ frameR1 ∪ frameR3 ∪ curvatureN := Bianchi32.measure_equations
+
+example : ∃ G : Set (Fin 4 → ℝ), MeasurableSet G ∧ G ⊆ {y | 0 < y 3} ∧
+    volume ({y | 0 ≤ y 3} \ G) = 0 ∧ (∀ y ∈ G, fourLimits (orbit y)) ∧
+    closure (⋃ y ∈ G, {q | MapClusterPt q atTop (orbit y)}) ⊆
+      kasnerCircle ∪ frameR1 ∪ frameR3 ∪ curvatureN := Bianchi32.measure_inclusion
+
+example : ∃ G : Set Physical,
+    volume {y : Fin 4 → ℝ | 0 ≤ y 3 ∧ stateOf y ∉ Subtype.val '' G} = 0 ∧
+    closure {p | ∃ d ∈ G, ∃ g : ℝ → Fin 6 → ℝ,
+      g 0 = d.val ∧ LUOrbit g ∧ MapClusterPt p atTop g} ⊆
+        kasnerCircle ∪ frameR1 ∪ frameR3 ∪ curvatureN := Bianchi32.source_measure
+
+example : volume (Subtype.val '' (⋂ N, visit N)) = 0 :=
+  Bianchi32.late_intersection_null
+
+example {ε : ℝ} (h : 0 < ε) : volume (Subtype.val '' (⋂ N : ℕ,
+    {y : Initial | ∃ t : ℝ, (N:ℝ) < t ∧ ε < |orbit y.val t 2 * orbit y.val t 4|})) = 0 :=
+  Bianchi32.repeats_null h
+
+#check Bianchi32.measure_equations
+#check Bianchi32.measure_inclusion
+#check Bianchi32.source_measure
+#check Bianchi32.category_measure_split
+#check Bianchi32.mixed_null
+#check Bianchi32.late_intersection_null
+#check Bianchi32.repeats_null

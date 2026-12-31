@@ -1,8 +1,8 @@
 \section{Scope and verification}
-The assertion concerns residual initial data for the exact four-dimensional flow. The initial intervals used to reach the final corner can shrink with the scale. We do not infer equality of attractors, a prescribed infinite itinerary, or a general cosmic censorship statement.
+The assertions concern residual and full-volume families for the same four-dimensional flow. The initial intervals used to reach the final corner can shrink with the scale. We do not infer equality of attractors, a prescribed infinite itinerary, or a general cosmic censorship statement.
 
 \paragraph{Scope of the formal verification.}
-The formal proof in Section~\ref{formal} verifies Theorem~\ref{main} and the stated Baire refutation from the normalized equations. The source files include a second check of the statement with expanded quantifiers, dependency reports for the declared theorem roots, kernel replay and an independent check of exported proof terms. The two former analytic conditions are proved as theorems. The alternate finite-cut formulas for the limiting curvature system have separate formal proofs. This does not certify every intermediate comparison in the manuscript.
+The formal proof in Section~\ref{formal} verifies Theorem~\ref{main}, the Baire refutation and Corollary~\ref{null} from the normalized equations. The source files include a second check of the statement with expanded quantifiers, dependency reports for the declared theorem roots, kernel replay and an independent check of exported proof terms. The two former analytic conditions are proved as theorems. The alternate finite-cut formulas for the limiting curvature system have separate formal proofs. This does not certify every intermediate comparison in the manuscript.
 
 \paragraph{Numerical cross-check.}
 A separate diagnostic integrates the variational equations on five regular itineraries at three scales. It corrects the differential for the moving time of section crossing. As a check on the three coframe components, the exact density on either free sheet is
@@ -12,7 +12,6 @@ A separate diagnostic integrates the variational equations on five regular itine
 \]
 Indeed the map from orthonormal Lorentz coordinates to $W$ has absolute determinant $12\sqrt3$. At fixed $h,p$ the spatial area element in $(\lambda,q)$ is $\lambda C(p,q)\,\dd\lambda\,\dd q$, by \eqref{line}. Substituting \eqref{coframe} and $\dd v=H\,\dd y$ gives the formula. Thus the determinant of the section differential, in absolute value, is $e^{2S}(J_{\rm in}/J_{\rm out})^2 |H_{\rm out}/H_{\rm in}|\,|h'_{\rm in}/h'_{\rm out}|$ with $S$ measured from entry. This follows by adjoining the flow vector to the three section tangents and using Lemma~\ref{jac}. The scripts check this identity and the discrepancy from the ideal diagonal action. No numerical estimate enters the proof.
 
-\clearpage
 \begin{table}[!ht]
 \centering\small
 \caption{Maximum row-sum norm of the difference from the predicted coframe matrix for each of five sample paths. The word lists the walls in order. A superscript $*$ marks a sign change of $y$ at the curvature wall. Each row uses the same normalized position and direction at all scales.}
@@ -31,7 +30,9 @@ $3^*\,2\,3^*\,2\,3^*$& 0.23090 & 0.05783 & 0.01447\\
 \end{table}
 
 \paragraph{Provenance.}
-L1nD1N chose the research objective. OpenAI Codex developed the argument and prepared the manuscript with AI assistance from Claude Opus 5.6 and Gemini Neon. The accompanying contribution record identifies the mathematical and formal tasks. The manuscript has not undergone independent peer review.
+L1nD1N chose the research objective. OpenAI Codex developed the arguments, formalized the volume conclusion and prepared the manuscript. Claude Opus 5.6 and Gemini Neon contributed to the earlier analysis, Lean development and review. The \href{https://github.com/L1nD1N/bianchi-vi-mixed-transitions/blob/main/CONTRIBUTORS.md}{contribution record} specifies their roles. The manuscript has not undergone independent peer review.
+
+\noindent Copyright 2026 L1nD1N. Original text and figure under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Original code under \href{https://github.com/L1nD1N/bianchi-vi-mixed-transitions/blob/main/LICENSE}{MIT}.
 
 \begingroup\small\raggedright
 \begin{thebibliography}{9}\setlength{\itemsep}{3pt}

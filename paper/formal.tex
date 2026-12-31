@@ -1,7 +1,6 @@
-\clearpage
-\section{Formal proof of the topological result}\label{formal}
+\section{Formal verification of the category and volume results}\label{formal}
 
-The Lean proof establishes Theorem~\ref{main} and the failure of the residual inclusion. We describe its route separately because the choice of times and the treatment of errors differ from Sections~\ref{volume}--\ref{aim}. In particular a derivative at a common elapsed time can be controlled without differentiating an outgoing return time through a change of sign.
+The Lean development proves Theorem~\ref{main}, the failure of the residual inclusion and Corollary~\ref{null}. We describe its route separately because the choice of times and the treatment of errors differ from Sections~\ref{volume}--\ref{aim}. In particular a derivative at a common elapsed time can be controlled without differentiating an outgoing return time through a change of sign.
 
 \subsection{Statement and choice of actual orbits}
 
@@ -94,3 +93,32 @@ The theorem \texttt{Flight.approximable} now produces a continuous family of exa
 \paragraph{Original state space.}
 Lean also checks the product description of $\mathcal S$ in Section~1 and proves its closedness. The positive chart maps continuously and openly into the constrained states with $a>0$, $r\ge0$. Every residual subset of this larger space pulls back to a residual set of the chart. The theorem \texttt{source\_witness} obtains an actual solution from such data and a past limit point in $\mathcal T_{R_1N_-}$ with $|rn|\ge1/16$ outside $\mathcal S$. It therefore rules out containment even for the closed union of limit sets, as expressed in \texttt{source\_refutation}. This argument does not assert recurrence on the face $r=0$ itself.
 
+\clearpage
+\subsection{The measure conclusion}
+
+The proof of Corollary~\ref{null} uses the volume estimates before any
+variation of a curve. The Lean proof works in the four ratio coordinates
+of \texttt{positiveChart}. In \texttt{Occ.band\_bound}, the two boxes
+give \eqref{bandvolume}. The lemma \texttt{Occ.band\_events} uses
+\texttt{Occ.grid\_bound} for each finite prefix of the time grid and
+passes to its countable union. The support cutoff in this argument is
+dyadic. The theorem \texttt{Occ.pair\_grid\_ae} applies summability to
+the shell index, with all observation times already included in each
+event.
+
+The bound on the rates of the three logarithmic coordinates gives
+\texttt{Occ.separated\_window}. Compact exhaustion and the change of
+density give \texttt{Occ.separated\_ae} for Lebesgue volume.
+The theorem \texttt{Occ.single\_limits} combines this exclusion with
+the type I and II boundary result of \cite{previous}, whose proof is
+included in the verified dependencies.
+
+The theorem \texttt{measure\_equations} gives uniqueness, the four
+limits in \eqref{vanish} and pointwise inclusion for almost every
+initial datum. The theorem \texttt{measure\_inclusion} chooses a
+measurable family on which the inclusion survives the closed union.
+The paired statement \texttt{category\_measure\_split} compares the two
+quantifiers on the same initial-state space, measuring the exceptional
+set by its preimage in the ratio chart. The theorems
+\texttt{late\_intersection\_null} and \texttt{repeats\_null} give
+the corresponding statements for the visit sets themselves.

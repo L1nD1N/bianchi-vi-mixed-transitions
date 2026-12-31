@@ -1,6 +1,17 @@
 cff-version: 1.2.0
 message: "Please cite the manuscript and Lean proof together. See CONTRIBUTORS.md for AI contributions."
 title: "Mixed transitions in exceptional vacuum Bianchi VI₋₁/₉ cosmology"
+abstract: >-
+  For expanding vacuum Bianchi VI(-1/9) data, the closed union of past
+  limit sets is contained in the single-transition target for a family
+  of full four-dimensional volume. No residual family has this property.
+  The manuscript and Lean 4 development establish both conclusions.
+keywords:
+  - Bianchi cosmology
+  - dynamical systems
+  - Baire category
+  - measure theory
+  - Lean 4
 authors:
   - name: "L1nD1N"
   - name: "OpenAI Codex (AI co-author)"

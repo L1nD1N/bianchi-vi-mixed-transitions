@@ -72,10 +72,22 @@ def check():
     for result in ("main","Transport.sampling","Transport.continuation","baire_refutation",
                    "mixed_for_equations","source_refutation","source_witness","singles_closed",
                    "solution_iff","singles_exact","Transport.main_of_estimates","Transport.direct_arcs",
-                   "Curvature.finite_passage"):
+                   "Curvature.finite_passage", "measure_equations", "source_measure",
+                   "measure_inclusion", "category_measure_split", "mixed_null",
+                   "late_intersection_null", "repeats_null"):
         require("Bianchi32."+result in roots, result)
     with (base/"evidence/proof-paths.tsv").open(encoding="utf-8",newline="") as fp:
-        paths = {r[0]:r[2] for r in list(csv.reader(fp,delimiter="\t"))[1:]}
+        records = list(csv.DictReader(fp,delimiter="\t"))
+        paths = {r["audited_root"]:r["path_from_main"] for r in records}
+        split = {r["audited_root"]:r["path_from_category_measure_split"] for r in records}
+    for result in ("Bianchi32.source_measure", "Bianchi32.source_refutation"):
+        require(split.get(result)=="Bianchi32.category_measure_split -> "+result,
+                "missing branch "+result)
+    for result in ("Bianchi32.Occ.band_events", "Bianchi32.Occ.separated_ae",
+                   "Bianchi32.Occ.no_pair_limit", "Bianchi32.Occ.single_limits"):
+        record = next(r for r in records if r["audited_root"]==result)
+        for anchor in ("source_measure","measure_equations"):
+            require(record["path_from_"+anchor].endswith(" -> "+result), "missing path "+result)
     require(list(paths)==roots, "path coverage")
     for key in ("sampling","continuation","main_of_estimates"):
         target="Bianchi32.Transport."+key
@@ -84,9 +96,9 @@ def check():
             "unaudited source")
     require(all(run["dependency_pins_verified"] for run in (a,b)), "package pins")
     require(set(entries).issuperset({"paper/formal.tex","evidence/contract.log",
-           "Proof/Bianchi32/Statement.lean"}), "scope files")
+           "Proof/Bianchi32/Statement.lean","Proof/Bianchi32/Measure.lean","paper/measure.tex"}), "scope files")
     print("Snapshot OK.",len(entries),"files,",len(roots),"audited roots, two consistent records.")
-    print("The checked main theorem uses both discharged estimates directly.")
+    print("Both branches of category_measure_split and the analytic proof paths are present.")
     return entries
 
 if __name__=="__main__":

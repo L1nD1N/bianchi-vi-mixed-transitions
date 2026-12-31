@@ -1,6 +1,6 @@
 {
   "sources": {
-    "Proof/Bianchi32.lean": "6f6cf444ce3c0468b2d1d51f890c8e013c79ea85e48df0077ce601e405188ce5",
+    "Proof/Bianchi32.lean": "ead41bf8093bc71a8d015e2531d2f55ab8a56c3196e2ab9792199dfdc2fce04a",
     "Proof/BianchiAttractor.lean": "1dcb42eafffaaac4bb0b6d1184eaaa6155f962fda3f4e6887fb86a3ae64c7c95",
     "Proof/Bianchi32/Activation.lean": "2e0caab2a0c5fffaa080c28002fee187896d909c58820922dbaa9ab96e71b47e",
     "Proof/Bianchi32/AimedPencil.lean": "320a850f76bce91af51cd443476ca9d079a5e7ae96f05890521985884b629dae",
@@ -91,6 +91,11 @@
     "Proof/Bianchi32/LogWalls.lean": "482301452baea92ad962040f439015e4fbb658aa8620d92f44a07d13397adad3",
     "Proof/Bianchi32/Lorentz.lean": "d01125e0efc7b189f75cc889f640fdd5ff75ee1bda4253a6757fb95f52fe89c3",
     "Proof/Bianchi32/Main.lean": "cedb6424d76c47f82db1eb1b7d1479e075960abd432df072b1211e39d4c7c0d5",
+    "Proof/Bianchi32/Measure.lean": "a6ce8a2670ea79a00173b90f973c921cef2ec344fc3c08274b4ed523a6f11f22",
+    "Proof/Bianchi32/MeasureBands.lean": "9d469371fabd567a2cca128ad894f21c7c7ea373dc28ad114ac2e010fa435baa",
+    "Proof/Bianchi32/MeasureEvents.lean": "8e5c7072cb1c63dd848faa960295bae5241fc6e974222d8d9d150addb2e2d2d5",
+    "Proof/Bianchi32/MeasureLimits.lean": "ed8155a2fac4b6f232e1b8eb321b5e9814e3084d14be315ae03c71e080552720",
+    "Proof/Bianchi32/MeasureSeparation.lean": "b1edd8ff37aa39b490718b1fadf535151839a2c575415ae9257912efa2648da1",
     "Proof/Bianchi32/OccBoxes.lean": "6139d9637c68ab1a2a9b77b1c37bf52bccd717907a20cbf4fb4a181067bba3ce",
     "Proof/Bianchi32/OccClock.lean": "4d84963c497cb30d56f9bf538f744adec2e614e43cb6bf3eb5c959c072aab7dc",
     "Proof/Bianchi32/OccCusp.lean": "7cbfdb81f22a5a15b9ec27547f8bbc42dc1973434e6ce4699db2990670e9b01d",
@@ -217,10 +222,10 @@
     "Proof/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
     "Proof/lakefile.toml": "334a5614f1cedec7d59c15a3ce532301ada9e08650c7c36e730cf16879b9d404",
     "Proof/lake-manifest.json": "6ebbb2085565588ae4e5be6644dca31456abfae806df61ef1d49383b5bb520a4",
-    "audit/Axioms.lean": "4c1e124e8e8d8cedc1392a1b35f040721c869eca1f5e62125c51d8ad29fb4e91",
-    "audit/Contract.lean": "e0a43106aa3cd05ec659c4ad3ee73b495add40ba36601254f93afbf1a4cfe770",
+    "audit/Axioms.lean": "719ffbd008193ae2ec6f2194f45eb7875d1ec603cccc4844028e62d6b849804a",
+    "audit/Contract.lean": "e4ed22d9a4923ddffb68fe801b5b676503e628590e7e388b3a25b6b8b42b11ba",
     "audit/Replay.lean": "8ce4973f2793e68dc9d334f873bf2ba5a9fc83e44a380465a211e8890a15929d",
-    "audit/roots.txt": "0ec3ac30857eaa63221451777b7239fe598c48dbbba2bfc104eda30991233ddb"
+    "audit/roots.txt": "559ab63dccb5b968f0575b85075676a2b8b77a0683173810aac32ae5d86750b9"
   },
   "roots": [
     "Bianchi32.Lane.size_exp",
@@ -1093,6 +1098,26 @@
     "Bianchi32.residual_mixed",
     "Bianchi32.baire_refutation",
     "Bianchi32.mixed_for_equations",
+    "Bianchi32.vanishes_of_single",
+    "Bianchi32.measure_equations",
+    "Bianchi32.measure_inclusion",
+    "Bianchi32.source_measure",
+    "Bianchi32.mixed_null",
+    "Bianchi32.category_measure_split",
+    "Bianchi32.late_intersection_null",
+    "Bianchi32.repeats_null",
+    "Bianchi32.Occ.band_bound",
+    "Bianchi32.Occ.grid_pos",
+    "Bianchi32.Occ.band_events",
+    "Bianchi32.Occ.pair_grid_ae",
+    "Bianchi32.Occ.pair_of_large",
+    "Bianchi32.Occ.no_pair_limit",
+    "Bianchi32.Occ.good_full",
+    "Bianchi32.Occ.single_limits",
+    "Bianchi32.Occ.wall_back",
+    "Bianchi32.Occ.separated_window",
+    "Bianchi32.Occ.separated_compact",
+    "Bianchi32.Occ.separated_ae",
     "Bianchi32.Occ.log_bounds",
     "Bianchi32.Occ.box",
     "Bianchi32.Occ.angle_bound",
@@ -1826,33 +1851,33 @@
   "dependency_pins_verified": true,
   "version": {
     "exit": 0,
-    "seconds": 0.343,
+    "seconds": 0.062,
     "sha256": "e4cf4bdb1b3f0e23893e26fe7858c82292ade6b9466e70a80dd4e994436d1407"
   },
   "contract": {
     "exit": 0,
-    "seconds": 5.704,
-    "sha256": "44422a2d7e1610c461b4c509e0554b2ba67b94bb7ff68ae34c52fb5d68c9dd7c"
+    "seconds": 9.407,
+    "sha256": "24e3eff20ce3d04feeb1b81945a40c4d1b6fd02bc3aa4c78bbb3919a57344153"
   },
   "axioms": {
     "exit": 0,
-    "seconds": 7.375,
-    "sha256": "2dc96576437275b6786bb17ff773448843b354c933df916a596e768fea9f79a0"
+    "seconds": 5.515,
+    "sha256": "2a03e0cafacbcb9565d6215039e506d8400356773930e424b9dca23a5119b52c"
   },
   "replay": {
     "exit": 0,
-    "seconds": 104.734,
-    "sha256": "920cd97c0c8fe932139ac5d7ea66bd3d309c84d4a66abe732493b151ca5f033d"
+    "seconds": 83.64,
+    "sha256": "e2923703876966a0238a49380fe1c446e3f9faec3d3da346b0ec575b6072315b"
   },
   "export": {
-    "bytes": 445515313,
-    "sha256": "6c89f1a53abc0c9acfb96936fe57d190c18acbad63e1206b930a29ac12644ce9",
-    "entry_points": 76,
-    "theorem_records_verified": 1599
+    "bytes": 446616776,
+    "sha256": "b4876830165ee14fb76d0c84d37876bba0440f92beedc006aca80df9a6f31cb3",
+    "entry_points": 77,
+    "theorem_records_verified": 1619
   },
   "nanoda": {
     "exit": 0,
-    "seconds": 73.704,
+    "seconds": 54.593,
     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   }
 }

@@ -1,30 +1,51 @@
 # Mixed transitions in exceptional vacuum Bianchi VI₋₁/₉ cosmology
 
-**Research manuscript and Lean 4 proof** · 30 December 2026  
-L1nD1N and OpenAI Codex (AI co-author) · [Contributions and provenance](CONTRIBUTORS.md)
+**L1nD1N and [OpenAI Codex](https://github.com/codex) (AI co-author)** · 31 December 2026
 
-[Read the paper](paper/paper.pdf) · [LaTeX source](paper/paper.tex) · [Verification](VERIFICATION.md)
+[Paper](paper/paper.pdf) · [LaTeX](paper/paper.tex) · [Lean statement](Proof/Bianchi32/Measure.lean) · [Verification](VERIFICATION.md) · [Contributors](CONTRIBUTORS.md)
 
-## Main result
+## Category and volume give different answers
 
-We study the **Baire** reading of [Lappicy and Uggla, Conjecture 3.2, version 3](https://arxiv.org/pdf/2410.10375v3#page=24). Let $M$ be the open four-dimensional data manifold of normalized expanding vacuum solutions with $A>0$, $R_1>0$. Equip $M$ with its usual topology. Time increases toward the past singularity. For each integer $N\ge0$, let
+For the same normalized vacuum flow, the single-transition inclusion in [Lappicy and Uggla, Conjecture 3.2, version 3](https://arxiv.org/pdf/2410.10375v3#page=24) **holds on a set of full volume and fails on every residual set**. Both conclusions are proved in Lean 4.
+
+For an initial datum $d$, let $\Omega(d)$ denote its past limit set. Let $\mathcal S$ be the union of the Kasner circle and the three single transitions. We ask whether there exists a generic family $G$ for which
+
+```math
+\overline{\bigcup_{d\in G}\Omega(d)} \subseteq \mathcal S.
+```
+
+| Meaning of generic | Answer | Where to check |
+|---|---|---|
+| Residual in the topology of the constrained states | **No.** Every residual family contains a datum with a mixed past limit outside the target. | [Theorem 1](paper/paper.tex) · [Source obstruction](Proof/Bianchi32/Statement.lean) |
+| Full four-dimensional volume in the ratio chart | **Yes.** One measurable family of full volume works for all four limits and for the closed union. | [Corollary 5](paper/measure.tex) · [Measure proof](Proof/Bianchi32/Measure.lean) |
+
+The two quantifiers appear together in `Bianchi32.category_measure_split`. We take $A>0$ and $R_1\ge0$ with time increasing toward the past singularity. Volume is Lebesgue measure in the coordinates $(\Sigma_3/A,R_3/A,N_-/A,R_1/A)$. The face $R_1=0$ has zero four-volume. No conclusion about its intrinsic three-dimensional measure is intended.
+
+### A dense set of volume zero
+
+On the open sector $M$ with $R_1>0$, write $\Phi_\tau$ for the flow. For each integer $N\ge0$ define
 
 ```math
 \mathcal{U}_N = \lbrace d \in M \mid \exists \tau > N,\quad |R_1 N_-|(\Phi_\tau d)>1/16,\quad (A^2+R_3^2)(\Phi_\tau d)<e^{-N} \rbrace.
 ```
 
-**Theorem 1 is proved in Lean.** Every $\mathcal U_N$ is open and dense. On their dense $G_\delta$ intersection the same datum visits all the prescribed neighborhoods. Each such datum has a past limit point with $A=R_3=0$ and $|R_1N_-|\ge1/16$. This is a mixed curvature and frame transition. Any set on which all the past limit sets satisfy the single-transition inclusion is meagre.
+Each set is open and dense. Their intersection is a dense $G_\delta$ of **volume zero**. Every datum in this intersection has a past limit point with $A=R_3=0$ and $|R_1N_-|\ge1/16$. For almost every initial datum the unique solution satisfies
 
-[Main.lean](Proof/Bianchi32/Main.lean) combines the original reduction with [sampling](Proof/Bianchi32/Sampling.lean) and [continuation](Proof/Bianchi32/Continuation.lean). Both are theorems with their exact original types. The proof has no outstanding analytic premise. [Statement.lean](Proof/Bianchi32/Statement.lean) also rules out inclusion of the **closed union** of past limit sets over any residual family in the physical state space with $A>0$, $R_1\ge0$. This formulation quantifies over solutions of the original equations.
+```math
+A \to 0,\qquad R_1 R_3 \to 0,\qquad R_1 N_- \to 0,\qquad R_3 N_- \to 0.
+```
 
-The result concerns Baire genericity in this normalized vacuum model. It does not characterize the full attractor or settle strong cosmic censorship. The manuscript has not undergone independent peer review.
+The measure proof bounds returns to pairs of logarithmic walls. Disjoint flow images give a summable estimate over dyadic ranges of the support function. A uniform speed bound transfers the conclusion from sampled times to continuous time. The almost-everywhere boundary theorem from [the earlier work on Conjecture 3.1](https://github.com/L1nD1N/bianchi-vi-attractor/tree/6087fc62bea159f9edbf8964e80244e7ca8a9672) excludes the remaining boundary configurations.
+
+These results concern inclusion in the stated normalized vacuum model. They do not establish equality of attractors or settle strong cosmic censorship. The manuscript has not undergone independent peer review.
 
 ## Where to start checking
 
 | Question | File |
 |---|---|
 | What types were proved, and where does the proof use the original equations? | [Statement checks](audit/Contract.lean), [elaborated conclusions](evidence/contract.log) and [formulation](Proof/BianchiAttractor/Formulation.lean) |
-| How are the two analytic inputs proved? | [formal proof guide](paper/formal.tex) and [original reduction](Proof/Bianchi32/Selection.lean) |
+| Where is the almost-everywhere argument? | [Volume bound](Proof/Bianchi32/MeasureBands.lean), [dyadic estimates](Proof/Bianchi32/MeasureEvents.lean), [continuous time](Proof/Bianchi32/MeasureSeparation.lean) and [limit points](Proof/Bianchi32/MeasureLimits.lean) |
+| How are the two analytic inputs for the topology proved? | [formal proof guide](paper/formal.tex) and [original reduction](Proof/Bianchi32/Selection.lean) |
 | How does the proof handle a change of sign in the curvature passage? | [Section 4](paper/passage.tex), [OrbitWall.lean](Proof/Bianchi32/OrbitWall.lean) and [ReflectionError.lean](Proof/Bianchi32/ReflectionError.lean) |
 | Where does the actual coupled flow reach both levels? | [Section 6](paper/aim.tex), [Bridge.lean](Proof/Bianchi32/Bridge.lean) and [Boundary.lean](Proof/Bianchi32/Boundary.lean) |
 | What did the checkers accept? | [Verification and limits](VERIFICATION.md), [root table](evidence/roots.tsv) and [dependency paths](evidence/proof-paths.tsv) |
@@ -70,7 +91,6 @@ python scripts/check_variations.py
 cd paper
 tectonic --keep-logs paper.tex
 ```
-
 
 ## Licensing and citation
 

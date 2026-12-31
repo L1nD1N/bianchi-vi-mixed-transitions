@@ -2,5 +2,5 @@ Full audit
 axiom propext
 axiom Quot.sound
 axiom Classical.choice
-roots 1599, transitive closure 53664
-PASS: empty kernel accepted and matched 53664 declarations
+roots 1619, transitive closure 53724
+PASS: empty kernel accepted and matched 53724 declarations
