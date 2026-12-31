@@ -26,7 +26,7 @@ The two quantifiers appear together in `Bianchi32.category_measure_split`. We ta
 On the open sector $M$ with $R_1>0$, write $\Phi_\tau$ for the flow. For each integer $N\ge0$ define
 
 ```math
-\mathcal{U}_N = \lbrace d \in M \mid \exists \tau > N,\quad |R_1 N_-|(\Phi_\tau d)>1/16,\quad (A^2+R_3^2)(\Phi_\tau d)<e^{-N} \rbrace.
+\mathcal{U}_N = \lbrace d \in M \mid \exists \tau > N,\quad |R_1 N_-|(\Phi_\tau d) > 1/16,\quad e^{-N} > (A^2+R_3^2)(\Phi_\tau d) \rbrace.
 ```
 
 Each set is open and dense. Their intersection is a dense $G_\delta$ of **volume zero**. Every datum in this intersection has a past limit point with $A=R_3=0$ and $|R_1N_-|\ge1/16$. For almost every initial datum the unique solution satisfies
